@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 01 · IELTS Foundations — Mrs Sarra's IELTS Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<style>
+:root{--n9:#0B1A36;--n8:#12264A;--n7:#1D3563;--teal:#1F8A84;--teal2:#2BA39C;--teal1:#E2F1EF;--teal0:#F1F8F7;--ink:#16223A;--mut:#5E6A82;--line:#E2E6EE;--paper:#F4F6FA;
+--ok:#1F7A4D;--ok0:#E6F5EC;--bad:#B3261E;--bad0:#FCEDEC;--amb:#B26A00;--amb0:#FFF4DB;--gold:#E8A317;--serif:'Fraunces',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;--r:16px}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);color:var(--n9);margin:0 0 .4em;letter-spacing:-.01em;font-weight:600}
+h1{font-size:2.1rem;line-height:1.15}h2{font-size:1.55rem}h3{font-size:1.15rem}
+button,input,textarea,select{font:inherit;color:inherit}
+.app{display:grid;grid-template-rows:auto 1fr;height:100%}
+/* top bar */
+.top{display:flex;align-items:center;gap:14px;padding:10px 20px;background:var(--n9);color:#DCE4F2;position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.02rem;color:#fff}
+.brand .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--teal2),var(--teal));display:grid;place-items:center;font-weight:800;font-family:var(--sans);font-size:.9rem}
+.brand small{display:block;font-family:var(--sans);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#8FD3CD}
+.spacer{flex:1}
+.xp{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);padding:5px 12px 5px 6px;border-radius:999px}
+.lvl{width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--n9);display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.xpbar{width:90px;height:6px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden}.xpbar i{display:block;height:100%;background:var(--gold);transition:width .6s}
+.pill{font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1);white-space:nowrap}
+.pill.on{background:#1F7A4D;color:#fff}.pill.off{background:#7A2A25;color:#fff}
+.iconbtn{background:none;border:0;color:#fff;font-size:1.3rem;cursor:pointer;padding:4px 8px;border-radius:8px}.iconbtn:hover{background:rgba(255,255,255,.08)}
+/* layout */
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.body{flex:1;min-height:0;display:flex}
+.stage{flex:1}
+.rail{position:fixed;top:0;left:0;bottom:0;width:340px;max-width:88vw;background:#fff;overflow-y:auto;padding:18px 14px;z-index:65;transform:translateX(-105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 60px rgba(11,26,54,.25)}
+.rail.open{transform:none}
+.scrim{position:fixed;inset:0;background:rgba(11,26,54,.4);z-index:64;opacity:0;pointer-events:none;transition:opacity .3s}.scrim.open{opacity:1;pointer-events:auto}
+.railhead{display:flex;justify-content:space-between;align-items:center;margin:0 4px 10px}
+.railhead button{background:none;border:0;cursor:pointer;color:var(--mut);padding:6px;border-radius:8px}.railhead button:hover{background:var(--paper)}
+.menubtn{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;border:1px solid rgba(255,255,255,.18)!important;padding:7px 12px!important}
+.ic{display:inline-block;vertical-align:-3px;flex-shrink:0}
+.heroic{width:44px;height:44px;border-radius:50%;display:inline-grid;place-items:center;background:rgba(255,255,255,.1);color:#8FD3CD}
+.mode .mic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--teal1);color:var(--teal);margin-bottom:10px}
+.pauseic{width:72px;height:72px;border-radius:50%;border:2px solid rgba(255,255,255,.5);display:grid;place-items:center;margin:0 auto 12px}
+.badgepop .em{width:84px;height:84px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;background:#FFF4D6;color:#9A6700;box-shadow:0 0 0 4px var(--gold)}
+.bm{color:var(--n9)}.bm.got{color:#9A6700}
+.flip .em{color:#8FD3CD}
+.rail h4{font-size:.68rem;text-transform:uppercase;letter-spacing:.14em;color:var(--mut);margin:4px 8px 10px}
+.ch{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:12px;cursor:pointer;border:1px solid transparent;margin-bottom:4px}
+.ch:hover{background:var(--paper)}.ch.on{background:var(--teal0);border-color:var(--teal1)}
+.ch .num{width:30px;height:30px;border-radius:9px;background:var(--paper);display:grid;place-items:center;font-weight:800;font-size:.8rem;flex-shrink:0;color:var(--n9)}
+.ch.done .num{background:var(--teal);color:#fff}.ch.on .num{background:var(--n9);color:#fff}
+.ch b{font-size:.9rem;display:block;line-height:1.3}.ch span{font-size:.74rem;color:var(--mut)}
+.ch .dots{display:flex;gap:3px;margin-top:5px}.ch .dots i{width:14px;height:4px;border-radius:2px;background:var(--line)}.ch .dots i.v{background:var(--teal2)}
+.badges-mini{display:flex;flex-wrap:wrap;gap:6px;margin:16px 8px}
+.bm{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;background:var(--paper);opacity:.4}.bm.got{filter:none;opacity:1;background:#FFF4D6;box-shadow:0 0 0 2px var(--gold)}
+.stage{overflow-y:auto;display:flex;flex-direction:column;min-width:0}
+.slidewrap{flex:1;padding:28px 40px 20px;max-width:1180px;width:100%;margin:0 auto}
+.slide{animation:in .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:.74rem;text-transform:uppercase;letter-spacing:.16em;color:var(--teal);font-weight:800;margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.eyebrow .t{color:var(--mut);font-weight:700;letter-spacing:.06em}
+.lead{font-size:1.08rem;color:#3A4660;max-width:760px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:0 1px 2px rgba(14,30,61,.05),0 8px 24px rgba(14,30,61,.05)}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.col{display:flex;flex-direction:column;gap:12px}
+.muted{color:var(--mut)}.small{font-size:.88rem}.tiny{font-size:.76rem}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:11px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer;transition:transform .1s,background .15s;color:var(--n9)}
+.btn:hover{background:#FAFBFD}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.pri{background:var(--n9);border-color:var(--n9);color:#fff}.btn.pri:hover{background:var(--n7)}
+.btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}.btn.teal:hover{background:#176E69}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--n9)}
+.btn.sm{padding:6px 12px;font-size:.84rem;border-radius:9px}
+.nav{position:sticky;bottom:0;background:rgba(244,246,250,.92);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 40px;display:flex;align-items:center;gap:14px}
+.prog{flex:1;height:8px;border-radius:5px;background:#E3E8F0;overflow:hidden}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--teal2));transition:width .5s}
+/* welcome */
+.hero{background:linear-gradient(135deg,var(--n9),var(--n7));color:#D9E2F2;border-radius:22px;padding:40px;position:relative;overflow:hidden}
+.hero h1{color:#fff;font-size:2.5rem}.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;border:44px solid rgba(43,163,156,.18)}
+.mode{border:2px solid var(--line);border-radius:18px;padding:22px;cursor:pointer;background:#fff;transition:.2s;text-align:left}
+.mode:hover{border-color:var(--teal2);transform:translateY(-2px)}.mode.on{border-color:var(--teal);background:var(--teal0);box-shadow:0 0 0 4px rgba(31,138,132,.12)}
+
+.input{width:100%;padding:11px 14px;border:1.5px solid #D3DAE6;border-radius:11px;background:#fff;outline:none;transition:.15s}
+.input:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(31,138,132,.14)}
+textarea.input{resize:vertical;min-height:80px;line-height:1.55}
+label.lab{font-weight:700;font-size:.86rem;color:var(--n9);display:block;margin-bottom:6px}
+.obj{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--line);opacity:0;animation:in .5s forwards}
+.obj .k{width:28px;height:28px;border-radius:8px;background:var(--teal1);color:var(--teal);display:grid;place-items:center;font-weight:800;flex-shrink:0}
+.timeline{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:14px}
+.timeline div{background:var(--paper);border-radius:8px;padding:8px;font-size:.72rem;line-height:1.3}.timeline b{display:block;color:var(--teal);font-size:.7rem}
+/* chips & choices */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-weight:600;font-size:.9rem;transition:.15s;user-select:none}
+.chip:hover{border-color:var(--teal2)}.chip.on{background:var(--n9);border-color:var(--n9);color:#fff}
+.range{display:flex;align-items:center;gap:14px}.range input{flex:1;accent-color:var(--teal)}
+.bandv{font-family:var(--serif);font-size:1.6rem;color:var(--n9);min-width:52px;text-align:center}
+/* flip cards */
+.flip{perspective:1000px;height:210px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.f .in{transform:rotateY(180deg)}
+.flip .fa,.flip .fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:center}
+.flip .fa{background:linear-gradient(135deg,var(--n9),var(--n7));color:#fff}.flip .fa h3{color:#fff;font-size:1.4rem}
+.flip .fb{background:#fff;border:2px solid var(--teal);transform:rotateY(180deg)}
+.flip .em{margin-bottom:8px}
+/* drag & drop */
+.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:12px;border-radius:14px;background:var(--paper);border:1.5px dashed #CBD3E1}
+.tok{padding:8px 13px;border-radius:10px;background:#fff;border:1.5px solid #CBD3E1;cursor:grab;font-weight:600;font-size:.88rem;user-select:none;touch-action:none;box-shadow:0 1px 2px rgba(0,0,0,.05);transition:background .15s,border .15s}
+.tok.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(31,138,132,.25)}
+.tok.ok{background:var(--ok0);border-color:var(--ok);color:var(--ok)}.tok.bad{background:var(--bad0);border-color:var(--bad);color:var(--bad);animation:shake .4s}
+.tok.dragging{opacity:.4}
+.ghost{position:fixed;pointer-events:none;z-index:999;opacity:.9;transform:rotate(-3deg)}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.zone{border:2px dashed #CBD3E1;border-radius:14px;padding:12px;min-height:110px;background:#fff;transition:.15s}
+.zone.hot{border-color:var(--teal);background:var(--teal0)}
+.zone h4{margin:0 0 8px;font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;color:var(--n9)}
+.zone .tokwrap{display:flex;flex-wrap:wrap;gap:6px}
+.slot{display:inline-flex;min-width:150px;min-height:38px;border:2px dashed #CBD3E1;border-radius:10px;align-items:center;justify-content:center;padding:2px;vertical-align:middle;background:#fff}
+.slot.hot{border-color:var(--teal);background:var(--teal0)}
+/* questions */
+.q{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #EEF1F5;align-items:flex-start}
+.q .n{width:34px;height:34px;border-radius:10px;background:var(--paper);display:grid;place-items:center;font-weight:800;font-size:.82rem;flex-shrink:0;color:var(--n9)}
+.q.answered .n{background:var(--n9);color:#fff}
+.q .qb{flex:1;min-width:0}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.opt{padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-weight:700;font-size:.88rem}
+.opt.on{border-color:var(--n9);background:var(--n9);color:#fff}
+.opt:disabled{cursor:not-allowed;opacity:.75}
+.fb{margin-top:8px;padding:10px 12px;border-radius:10px;font-size:.88rem;animation:in .35s}
+.fb.ok{background:var(--ok0);color:#164F34}.fb.bad{background:var(--bad0);color:#7A1C16}
+.q.r-ok .n{background:var(--ok);color:#fff}.q.r-bad .n{background:var(--bad);color:#fff}
+.evbtn{font-size:.78rem;font-weight:700;color:var(--teal);background:none;border:1px dashed var(--teal2);border-radius:8px;padding:4px 9px;cursor:pointer;margin-left:6px}
+.evbtn.on{background:var(--teal);color:#fff;border-style:solid}
+.texts{position:sticky;top:0;max-height:calc(100vh - 210px);overflow-y:auto}
+.sent{border-radius:5px;padding:1px 2px;transition:background .2s}
+.picking .sent{cursor:pointer;background:rgba(31,138,132,.06)}.picking .sent:hover{background:#FFE58F}
+.sent.mine{background:#FFE58F;box-shadow:inset 0 -2px 0 var(--gold)}
+.sent.key{background:#C9EEDC;box-shadow:inset 0 -2px 0 var(--ok)}
+.gap{width:200px;padding:7px 10px;border:1.5px solid #C3CBDA;border-radius:9px;font-weight:600;outline:none}
+.gap:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(31,138,132,.15)}
+.gap.warn{border-color:var(--amb);background:var(--amb0)}
+.gap.r-ok{border-color:var(--ok);background:var(--ok0)}.gap.r-bad{border-color:var(--bad);background:var(--bad0)}
+.form{border:2px solid var(--n9);border-radius:16px;overflow:hidden}
+.form .fh{background:var(--n9);color:#fff;padding:12px 18px;font-family:var(--serif);font-size:1.1rem}
+.form .fr{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:12px 18px;border-bottom:1px solid #EEF1F5;align-items:center}
+/* audio */
+.player{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:16px;background:linear-gradient(135deg,var(--n9),var(--n7));color:#fff;flex-wrap:wrap}
+.play{width:56px;height:56px;border-radius:50%;border:0;background:var(--teal2);color:#fff;font-size:1.4rem;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 6px rgba(43,163,156,.25)}
+.play:disabled{background:#56627B;box-shadow:none;cursor:not-allowed}
+.wave{flex:1;display:flex;gap:3px;align-items:center;height:40px;min-width:160px}
+.wave i{flex:1;background:rgba(255,255,255,.25);border-radius:2px;transition:background .2s}.wave i.p{background:var(--teal2)}
+.clip{width:46px;height:46px;border-radius:50%;border:0;background:var(--n9);color:#fff;display:grid;place-items:center;cursor:pointer;flex-shrink:0;transition:.2s}.clip:hover{background:var(--n7)}.clip.on{background:var(--teal);box-shadow:0 0 0 6px rgba(31,138,132,.18)}
+.clipwave{flex:1;display:flex;gap:3px;align-items:center;height:34px}.clipwave i{flex:1;border-radius:2px;background:#D5DCE7}.clip.on+.clipwave i{background:var(--teal2);animation:bounce 1s ease-in-out infinite}.clip.on+.clipwave i:nth-child(odd){animation-delay:.2s}.clip.on+.clipwave i:nth-child(3n){animation-delay:.4s}
+@keyframes bounce{50%{transform:scaleY(.45)}}
+/* writing */
+.editor{width:100%;min-height:260px;border:1.5px solid #D3DAE6;border-radius:14px;padding:18px;font-size:1.02rem;line-height:1.7;resize:vertical;outline:none;background:#fff}
+.editor:focus{border-color:var(--teal)}
+.check{display:flex;gap:10px;align-items:center;padding:7px 0;font-size:.92rem}
+.check .b{width:22px;height:22px;border-radius:7px;border:2px solid #CBD3E1;display:grid;place-items:center;font-size:.8rem;flex-shrink:0;transition:.2s}
+.check.ok .b{background:var(--ok);border-color:var(--ok);color:#fff}
+.wc{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:.88rem;color:var(--mut)}
+.ring{--p:0;width:54px;height:54px;border-radius:50%;background:conic-gradient(var(--teal) calc(var(--p)*1%),#E3E8F0 0);display:grid;place-items:center}
+.ring span{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;font-size:.8rem}
+/* cue card & timer */
+.cue{border:2.5px solid var(--n9);border-radius:18px;padding:26px 30px;background:#fff;position:relative;font-size:1.05rem}
+.cue::before{content:"CANDIDATE TASK CARD";position:absolute;top:-11px;left:22px;background:#fff;padding:0 8px;font-size:.68rem;letter-spacing:.16em;font-weight:800;color:var(--teal)}
+.bigtimer{display:flex;align-items:center;gap:18px}
+.dial{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--teal) calc(var(--p,0)*1%),#E3E8F0 0);transition:background .3s}
+.dial span{width:96px;height:96px;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:1.7rem;font-variant-numeric:tabular-nums}
+.dial.low{background:conic-gradient(var(--bad) calc(var(--p,0)*1%),#E3E8F0 0)}
+.qcar{font-family:var(--serif);font-size:1.5rem;color:var(--n9);min-height:84px;display:flex;align-items:center;animation:in .4s}
+.rec{display:inline-flex;align-items:center;gap:8px}.rec .dot{width:10px;height:10px;border-radius:50%;background:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+/* banners & toasts */
+.hint{background:#FFF7E0;border:1px solid #F3D27A;border-left:5px solid var(--gold);border-radius:12px;padding:12px 16px;margin-bottom:16px;animation:in .4s}
+.info{background:var(--teal0);border:1px solid var(--teal1);border-radius:12px;padding:12px 16px}
+.warnb{background:var(--amb0);border:1px solid #F0D48A;border-radius:12px;padding:12px 16px;color:#6B4A00}
+.waiting{display:flex;gap:14px;align-items:center;background:#EEF2F9;border-radius:14px;padding:16px 18px}
+.spin{width:22px;height:22px;border:3px solid var(--teal1);border-top-color:var(--teal);border-radius:50%;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.pause{position:fixed;inset:0;background:rgba(11,26,54,.72);backdrop-filter:blur(4px);z-index:50;display:grid;place-items:center;color:#fff;text-align:center}
+.pause h2{color:#fff;font-size:2rem}
+.toasts{position:fixed;right:20px;bottom:86px;display:flex;flex-direction:column;gap:8px;z-index:60}
+.toast{background:var(--n9);color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.2);animation:in .3s;max-width:360px;font-weight:600}
+.toast.xp{background:var(--gold);color:var(--n9)}
+.badgepop{position:fixed;inset:0;display:grid;place-items:center;z-index:70;background:rgba(11,26,54,.5);animation:in .3s}
+.badgepop .bx{background:#fff;border-radius:24px;padding:36px 44px;text-align:center;max-width:380px;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:80}
+.timerchip{background:var(--gold);color:var(--n9);font-weight:800;padding:5px 12px;border-radius:999px;font-variant-numeric:tabular-nums}
+.timerchip.low{background:var(--bad);color:#fff}
+.score{display:flex;gap:16px;flex-wrap:wrap}
+.scorebox{flex:1;min-width:150px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.scorebox .v{font-family:var(--serif);font-size:2.2rem;color:var(--n9)}.scorebox .l{font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
+.transcript p{margin:6px 0}.dis{background:#FCE1DF;border-radius:4px;padding:0 3px;text-decoration:line-through;text-decoration-color:var(--bad)}.ans{background:#C9EEDC;border-radius:4px;padding:0 3px;font-weight:700}
+.tag{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:6px;background:var(--teal1);color:var(--teal)}
+.tag.live{background:#1F7A4D;color:#fff}.tag.lock{background:#EEF1F6;color:var(--mut)}
+@media(max-width:960px){.menubtn span{display:none}.slidewrap{padding:20px 16px}.nav{padding:10px 16px}.hero{padding:26px}.hero h1{font-size:1.8rem}.timeline{grid-template-columns:repeat(2,1fr)}.texts{position:static;max-height:none}.top .brand small{display:none}.xpbar{display:none}}
+@media print{.top,.rail,.nav,.toasts{display:none!important}.body{display:block}.slidewrap{padding:0}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <button class="iconbtn menubtn" id="menuBtn" aria-label="Open the lesson menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Lesson menu</span></button>
+    <div class="brand"><div class="logo">MS</div><div>Mrs Sarra's IELTS Academy<small>Session 01 · Foundations &amp; Diagnostic</small></div></div>
+    <div class="spacer"></div>
+    <span id="timerChip"></span>
+    <span class="pill" id="modePill">Practice</span>
+    <div class="xp" title="Experience points"><div class="lvl" id="lvl">1</div><div><div class="tiny" style="color:#fff;font-weight:700"><span id="xpv">0</span> XP</div><div class="xpbar"><i id="xpbar" style="width:0"></i></div></div></div>
+  </header>
+  <div class="qb">
+    <div class="scrim" id="scrim"></div><nav class="rail" id="rail" aria-label="Lesson chapters"></nav>
+    <section class="stage" id="stage">
+      <div class="slidewrap"><div id="slide"></div></div>
+      <div class="nav">
+        <button class="btn" id="prev">← Back</button>
+        <div class="prog"><i id="prog"></i></div>
+        <span class="small muted" id="count"></span>
+        <button class="btn pri" id="next">Next →</button>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="toasts" id="toasts"></div>
+<canvas id="conf"></canvas>
+
+<script>
+/* =====================================================================
+   LIVE CONNECTION SETTINGS
+   To run live lessons with the teacher panel from different computers,
+   paste your Supabase project URL and anon (public) key here AND in
+   teacher.html. Leave empty to use "same computer" test mode.
+   ===================================================================== */
+const LIVE = { supabaseUrl: '', supabaseAnonKey: '' };
+
+const C = {"lesson": {"id": "ielts-gt-s01", "title": "Session 01 - IELTS Foundations and Diagnostic Practice", "durationMinutes": 90, "delivery": "Microsoft Teams + standalone live LMS", "isOfficialTest": false, "level": "Diagnostic and introductory", "objectives": ["Identify the four IELTS General Training components and task structures.", "Establish individual goals and starting skill profile.", "Distinguish True, False and Not Given using textual evidence.", "Recognise listening distractors and record precise answers.", "Plan an appropriate General Training Task 1 letter."], "schedule": [{"minutes": "00-10", "activity": "Introduction and goal setting"}, {"minutes": "10-20", "activity": "IELTS format and scoring"}, {"minutes": "20-35", "activity": "Speaking baseline interview"}, {"minutes": "35-55", "activity": "Reading: skimming, scanning and T/F/NG"}, {"minutes": "55-70", "activity": "Listening: predicting answers and distractors"}, {"minutes": "70-85", "activity": "Writing Task 1: letter planning and opening"}, {"minutes": "85-90", "activity": "Feedback and homework"}]}, "acts": {"s01-intro": {"id": "s01-intro", "type": "profile-questionnaire", "title": "My IELTS goals", "durationMinutes": 10, "questions": [{"id": "P1", "prompt": "Why are you taking IELTS General Training?", "type": "short-text"}, {"id": "P2", "prompt": "What overall band and individual skill bands do you need?", "type": "short-text"}, {"id": "P3", "prompt": "When do you intend to sit the test?", "type": "short-text"}, {"id": "P4", "prompt": "Have you taken IELTS before?", "type": "short-text"}, {"id": "P5", "prompt": "Which skills are most challenging?", "type": "short-text"}, {"id": "P6", "prompt": "How much time can you study each week?", "type": "short-text"}]}, "s01-format": {"id": "s01-format", "type": "lesson-content", "title": "IELTS exam overview", "durationMinutes": 10, "columns": ["Skill", "Structure", "Timing"], "rows": [["Listening", "4 parts / 40 questions", "Approx. 30 min + computer review"], ["General Training Reading", "3 sections / 40 questions", "60 min"], ["General Training Writing", "Task 1 letter / Task 2 essay", "60 min"], ["Speaking", "3 parts: interview, long turn, discussion", "11-14 min"]], "notes": ["Listening and Speaking are shared by Academic and General Training; Reading and Writing differ.", "Writing Task 1: at least 150 words in about 20 minutes; Task 2: at least 250 words in about 40 minutes. Task 2 carries twice the weight.", "Overall band is based on four skills; required scores depend on your purpose."]}, "s01-speaking": {"id": "s01-speaking", "type": "speaking-cue-cards", "title": "Speaking baseline", "durationMinutes": 15, "part1": {"timeMinutes": "4-5", "questions": ["Do you currently work or study?", "What do you enjoy most about your daily routine?", "What do you usually do at weekends?", "Do you prefer spending free time alone or with other people? Why?", "How often do you use English outside lessons?", "Is there a skill you would like to improve?"]}, "part2": {"topic": "Describe a goal you would like to achieve in the future.", "points": ["what the goal is", "why you want to achieve it", "what you need to do to achieve it"], "final": "and explain how achieving this goal would affect your life.", "prepSeconds": 60, "speakSeconds": 120, "followUp": "Have you already taken any steps towards achieving this goal?"}, "part3": {"timeMinutes": "4-5", "questions": ["Why is setting goals important?", "Do you think people are more ambitious today than in the past?", "What obstacles can prevent people from achieving their goals?", "Is success more dependent on hard work or opportunity? Why?"]}, "interaction": "Teacher and student speak through Teams; teacher reveals each part and uses the private assessment rubric."}, "s01-reading": {"id": "s01-reading", "type": "reading", "title": "Everyday Reading: community services", "durationMinutes": 20, "instructions": "Read the texts. For each statement choose True, False or Not Given. True agrees with the text; False contradicts it; Not Given cannot be established from the text.", "texts": [{"id": "notice-a", "label": "A", "title": "Westfield Community Learning Centre", "text": "Our evening courses in English, computing and workplace communication are open to adults aged 18 and over. Registration is online only and must be completed at least five days before the first class. Learners do not pay separately for printed course materials, which are included in the fee. Those taking computing classes must bring their own laptop. Free parking is available after 6 p.m. on weekdays. The centre is closed on Sundays. If you cancel more than seven days before your first lesson, you will receive a full refund. For cancellations made later, contact reception to discuss your options."}, {"id": "notice-b", "label": "B", "title": "City Library: Membership and Services", "text": "Anyone who lives or works in the city can apply for a free library membership. New members must provide proof of address or employment. Members may borrow up to six books at a time; the normal loan period is three weeks. Books can be renewed online unless another reader has reserved them. Study rooms can be booked in advance for up to two hours per day. The library does not charge for using its public computers, but printing costs 10 pence per page. The library opens on Sundays from 10 a.m. to 2 p.m. Visit the website for information about special events."}], "questions": [{"id": "R1", "passageId": "notice-a", "type": "single-choice", "prompt": "A person aged 17 can enrol in an evening course.", "choices": ["True", "False", "Not Given"], "marks": 1}, {"id": "R2", "passageId": "notice-a", "type": "single-choice", "prompt": "Students have to register through the internet.", "choices": ["True", "False", "Not Given"], "marks": 1}, {"id": "R3", "passageId": "notice-a", "type": "single-choice", "prompt": "All evening courses run for six weeks.", "choices": ["True", "False", "Not Given"], "marks": 1}, {"id": "R4", "passageId": "notice-a", "type": "single-choice", "prompt": "Computing students must pay extra for printed course materials.", "choices": ["True", "False", "Not Given"], "marks": 1}, {"id": "R5", "passageId": "notice-b", "type": "single-choice", "prompt": "People employed in the city can become library members without paying for membership.", "choices": ["True", "False", "Not Given"], "marks": 1}, {"id": "R6", "passageId": "notice-b", "type": "single-choice", "prompt": "All borrowed books can be renewed online.", "choices": ["True", "False", "Not Given"], "marks": 1}, {"id": "R7", "passageId": "notice-b", "type": "single-choice", "prompt": "The library has more than ten public computers.", "choices": ["True", "False", "Not Given"], "marks": 1}, {"id": "R8", "passageId": "notice-b", "type": "single-choice", "prompt": "There is a charge for printing.", "choices": ["True", "False", "Not Given"], "marks": 1}]}, "s01-listening": {"id": "s01-listening", "type": "listening", "title": "Course registration", "durationMinutes": 15, "instructions": "Read the form, listen once in test practice, and write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.", "audio": {"filename": "IELTS_Session_01_Listening.mp3", "kind": "original synthetic two-voice practice audio", "playback": "one playback in test mode; teacher may allow replay in practice mode", "fallback": "Teacher reads private transcript through Teams. Mute LMS audio if teacher uses fallback."}, "questions": [{"id": "L1", "prompt": "Surname", "type": "short-text", "marks": 1}, {"id": "L2", "prompt": "Course", "type": "short-text", "marks": 1}, {"id": "L3", "prompt": "First class date", "type": "short-text", "marks": 1}, {"id": "L4", "prompt": "Start time: ___ p.m.", "type": "short-text", "marks": 1}, {"id": "L5", "prompt": "Discounted course fee: £___", "type": "short-text", "marks": 1}, {"id": "L6", "prompt": "Classroom number", "type": "short-text", "marks": 1}, {"id": "L7", "prompt": "Equipment to bring", "type": "short-text", "marks": 1}, {"id": "L8", "prompt": "Car park located behind the ___", "type": "short-text", "marks": 1}, {"id": "L9", "prompt": "Tutor’s surname", "type": "short-text", "marks": 1}, {"id": "L10", "prompt": "Cancellation notice required: ___ hours", "type": "short-text", "marks": 1}]}, "s01-writing": {"id": "s01-writing", "type": "writing-task1", "title": "Formal letter: training course feedback", "durationMinutes": 15, "situation": "You recently attended a professional training course, but you were dissatisfied with certain aspects of it.", "instruction": "Write a letter to the course organiser.", "bullets": ["Explain why you attended the course.", "Describe the problems you experienced.", "Suggest how the course could be improved."], "minWords": 150, "examTimeSeconds": 1200, "liveTimeSeconds": 900, "liveTask": "Identify the register, plan three content paragraphs and write the opening paragraph. Complete the full letter for homework.", "editor": {"countWords": true, "autosave": true, "liveMonitoring": true}}, "s01-feedback": {"id": "s01-feedback", "type": "lesson-content", "title": "Wrap-up and homework", "durationMinutes": 5, "tasks": ["Complete the formal letter in 20 minutes, at least 150 words.", "Record a 1-2 minute Speaking answer: Describe a skill you would like to learn.", "Record two error patterns from this lesson and your strategy to improve each."]}}};
+const K = (() => { try { return JSON.parse(decodeURIComponent(escape(atob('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'.split('').reverse().join(''))))) } catch (e) { return { keys: {}, transcript: [], model: '' } } })();
+</script>
+<script>
+// =====================================================================
+// State (saved in this browser so the student can resume)
+// =====================================================================
+
+const IC = {
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5z"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  headphones: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4v4"/>',
+  laptop: '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M18 13.5a6.5 6.5 0 0 1 4 6.5"/>',
+  book: '<path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM4 5v16"/>',
+  pen: '<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>',
+  checkc: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+  xc: '<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>',
+  helpc: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/>',
+  bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.4.3.5.7.5 1.1v1h6v-1c0-.4.2-.8.5-1.1A6 6 0 0 0 12 3z"/>',
+  pause: '<path d="M9 5v14M15 5v14"/>',
+  play: '<path d="M8 5v14l11-7z" fill="currentColor"/>',
+  clock: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  printer: '<path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/>',
+  alert: '<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',
+  chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  grip: '<path d="M8 9l4-4 4 4M8 15l4 4 4-4"/>',
+  check: '<path d="m5 12 5 5 9-10"/>',
+};
+const ic = (n, s = 18, cls = '') => `<svg class="ic ${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || ''}</svg>`;
+// Built-in British voices (used for short listening clips, and for the test if the MP3 is missing)
+const TTS = {
+  ok: 'speechSynthesis' in window,
+  voices() { const all = speechSynthesis.getVoices(); const gb = all.filter(v => /en[-_]GB/i.test(v.lang)); return gb.length ? gb : all.filter(v => /^en/i.test(v.lang)) },
+  pick(kind) { const v = this.voices(); const f = v.filter(x => /female|kate|serena|stephanie|libby|sonia|martha|fiona|moira|tessa|karen|samantha|google uk english female/i.test(x.name)); const m = v.filter(x => /male|daniel|arthur|oliver|ryan|thomas|google uk english male/i.test(x.name) && !/female/i.test(x.name));
+    return kind === 'f' ? (f[0] || v[0]) : (m[0] || v[1] || v[0]) },
+  say(lines, { onLine, onEnd } = {}) {
+    speechSynthesis.cancel(); let i = 0;
+    const next = () => { if (i >= lines.length) { onEnd && onEnd(); return } const [kind, text] = lines[i]; const u = new SpeechSynthesisUtterance(text);
+      const v = this.pick(kind); if (v) { u.voice = v; u.lang = v.lang } else u.lang = 'en-GB'; u.rate = .92; u.pitch = kind === 'f' ? 1.08 : .92;
+      u.onend = () => { i++; setTimeout(next, 350) }; u.onerror = () => { i++; next() }; onLine && onLine(i, lines.length); speechSynthesis.speak(u) };
+    next();
+  },
+  stop() { if (this.ok) speechSynthesis.cancel() },
+};
+if (TTS.ok) speechSynthesis.getVoices();
+const STORE = 'ielts-s01-course-v1';
+const S = Object.assign({
+  name: '', mode: null, room: '', slide: 0, seen: {}, xp: 0, badges: [], ans: {}, ev: {}, done: {},
+  submitted: {}, released: {}, releasedAll: {}, plays: 0, extraPlays: 0, audioMode: 'exam', practice: {}, history: [], notes: [], hints: []
+}, JSON.parse(localStorage.getItem(STORE) || '{}'));
+const save = () => localStorage.setItem(STORE, JSON.stringify(S));
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = t => String(t || '').trim().toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,;:!?"]+$/, '').replace(/\s+/g, ' ');
+const words = t => (t || '').trim().split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length;
+const mmss = s => `${Math.floor(s / 60)}:${String(Math.max(0, Math.floor(s % 60))).padStart(2, '0')}`;
+const isLive = () => S.mode === 'live';
+
+const BADGES = {
+  goal: ['target', 'Goal Setter', 'You set your IELTS goals.'],
+  format: ['compass', 'Format Expert', 'You know the shape of the test.'],
+  speak: ['mic', 'Brave Speaker', 'You completed the Speaking baseline.'],
+  tfng: ['search', 'Evidence Detective', 'You mastered True / False / Not Given.'],
+  listen: ['headphones', 'Distractor Hunter', 'You completed the Listening task.'],
+  letter: ['mail', 'Letter Planner', 'You planned and opened a formal letter.'],
+  finish: ['trophy', 'Session 01 Champion', 'You finished Session 01.'],
+};
+
+// =====================================================================
+// Gamification
+// =====================================================================
+function addXP(n, why) {
+  S.xp += n; save(); renderXP();
+  toast(`+${n} XP${why ? ' · ' + why : ''}`, 'xp');
+}
+function renderXP() {
+  const lvl = Math.floor(S.xp / 200) + 1;
+  $('#lvl').textContent = lvl; $('#xpv').textContent = S.xp; $('#xpbar').style.width = (S.xp % 200) / 2 + '%';
+}
+function award(id) {
+  if (S.badges.includes(id)) return;
+  S.badges.push(id); S.xp += 50; save(); renderXP(); renderRail(); send('badge', { id });
+  const [em, t, d] = BADGES[id];
+  const p = document.createElement('div'); p.className = 'badgepop';
+  p.innerHTML = `<div class="bx"><span class="em">${ic(em, 44)}</span><div class="tag">New badge · +50 XP</div><h2 style="margin-top:10px">${t}</h2><p class="muted">${d}</p><button class="btn teal">Brilliant!</button></div>`;
+  document.body.appendChild(p); confetti();
+  p.onclick = () => p.remove(); setTimeout(() => p.remove(), 3500);
+}
+function toast(msg, cls = '') {
+  const t = document.createElement('div'); t.className = 'toast ' + cls; t.textContent = msg;
+  $('#toasts').appendChild(t); setTimeout(() => t.remove(), cls === 'xp' ? 1800 : 5000);
+}
+function confetti() {
+  const cv = $('#conf'), x = cv.getContext('2d'); cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ['#1F8A84', '#2BA39C', '#E8A317', '#0B1A36', '#F06A5B'];
+  const ps = Array.from({ length: 140 }, () => ({ x: innerWidth / 2, y: innerHeight / 3, vx: (Math.random() - .5) * 14, vy: Math.random() * -12 - 2, s: Math.random() * 6 + 4, c: cols[Math.random() * 5 | 0], r: Math.random() * 6 }));
+  let f = 0; (function step() {
+    x.clearRect(0, 0, cv.width, cv.height);
+    ps.forEach(p => { p.vy += .35; p.x += p.vx; p.y += p.vy; p.r += .1; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore() });
+    if (++f < 110) requestAnimationFrame(step); else x.clearRect(0, 0, cv.width, cv.height);
+  })();
+}
+
+// =====================================================================
+// Live link with the teacher panel
+// =====================================================================
+let chan = null, lastTeacher = 0, liveTimer = null, paused = false;
+function connect() {
+  if (!isLive() || chan) return;
+  const room = 'ielts-s01-' + (S.room || 'class').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const onMsg = m => { if (m.from === 'teacher') { lastTeacher = Date.now(); handleTeacher(m) } };
+  if (LIVE.supabaseUrl && LIVE.supabaseAnonKey && window.supabase) {
+    const sb = window.supabase.createClient(LIVE.supabaseUrl, LIVE.supabaseAnonKey);
+    const ch = sb.channel(room, { config: { broadcast: { self: false } } });
+    ch.on('broadcast', { event: 'm' }, ({ payload }) => onMsg(payload)).subscribe(st => { if (st === 'SUBSCRIBED') { hello(); } });
+    chan = { send: m => ch.send({ type: 'broadcast', event: 'm', payload: m }) };
+  } else {
+    const bc = new BroadcastChannel(room); bc.onmessage = e => onMsg(e.data);
+    chan = { send: m => bc.postMessage(m) }; setTimeout(hello, 100);
+  }
+  setInterval(() => { send('ping', { slide: SLIDES[S.slide]?.id }); renderConn() }, 4000);
+}
+function send(type, data = {}) { if (chan) try { chan.send({ from: 'student', type, name: S.name, at: Date.now(), ...data }) } catch (e) { } }
+function hello() { send('hello', { snapshot: snapshot() }); renderConn() }
+function snapshot() { return { ans: S.ans, ev: S.ev, submitted: S.submitted, slide: SLIDES[S.slide]?.id, badges: S.badges, xp: S.xp, plays: S.plays } }
+function renderConn() {
+  const p = $('#modePill');
+  if (!isLive()) { p.className = 'pill'; p.textContent = 'Practice mode'; return }
+  const on = Date.now() - lastTeacher < 12000;
+  p.className = 'pill ' + (on ? 'on' : 'off'); p.textContent = on ? '● Live with Mrs Sarra' : '● Connecting to teacher…';
+}
+function handleTeacher(m) {
+  renderConn();
+  switch (m.type) {
+    case 'sync': send('snapshot', { snapshot: snapshot() }); break;
+    case 'goto': { const i = SLIDES.findIndex(s => s.id === m.slide); if (i >= 0) go(i, true); break }
+    case 'pause': paused = !!m.on; renderPause(); break;
+    case 'hint': S.hints.unshift({ text: m.text, qid: m.qid, at: Date.now() }); save(); toast('New hint from Mrs Sarra'); render(); break;
+    case 'reveal': {
+      const sec = m.section; S.released[sec] = S.released[sec] || [];
+      if (m.all) S.releasedAll[sec] = true; else if (!S.released[sec].includes(m.qid)) S.released[sec].push(m.qid);
+      save(); render(); if (m.all) { toast('Mrs Sarra released the correction'); if (SECTION_Q[sec]) awardRevealed(sec) } break
+    }
+    case 'hide': S.released[m.section] = []; S.releasedAll[m.section] = false; save(); render(); break;
+    case 'retry': retry(m.section, true); break;
+    case 'timer': liveTimer = m.seconds == null ? null : { label: m.label, end: Date.now() + m.seconds * 1000, total: m.seconds }; break;
+    case 'audio': S.audioMode = m.mode; if (m.extra) S.extraPlays += m.extra; save(); render(); if (m.extra) toast('You may play the recording again'); break;
+    case 'note': S.notes.push({ text: m.text, at: Date.now() }); save(); toast('New comment from Mrs Sarra'); render(); break;
+  }
+}
+function renderPause() {
+  let el = $('#pause');
+  if (paused && !el) { el = document.createElement('div'); el.id = 'pause'; el.className = 'pause'; el.innerHTML = '<div><div class="pauseic">' + ic('pause', 34) + '</div><h2>Paused by Mrs Sarra</h2><p>Your answers are safe. Listen on Teams.</p></div>'; document.body.appendChild(el) }
+  if (!paused && el) el.remove();
+}
+setInterval(() => {
+  const c = $('#timerChip');
+  if (!liveTimer) { c.innerHTML = ''; return }
+  const left = Math.max(0, Math.round((liveTimer.end - Date.now()) / 1000));
+  c.innerHTML = `<span class="timerchip ${left <= 10 ? 'low' : ''}">${ic('clock', 15)} ${esc(liveTimer.label)} · ${mmss(left)}</span>`;
+}, 250);
+
+// =====================================================================
+// Answers + correction gating
+// =====================================================================
+const SECTION_Q = { reading: C.acts['s01-reading'].questions.map(q => q.id), listening: C.acts['s01-listening'].questions.map(q => q.id) };
+const typing = {};
+function setAns(qid, v, state) {
+  if (paused) return;
+  S.ans[qid] = v; save();
+  clearTimeout(typing[qid]);
+  if (state === 'editing') typing[qid] = setTimeout(() => send('ans', { qid, value: v, state: 'editing' }), 300);
+  else { send('ans', { qid, value: v, state }); S.history.push({ qid, v, at: Date.now() }); if (S.history.length > 500) S.history.shift(); save() }
+}
+function correct(qid) { const k = K.keys[qid]; if (!k) return null; const a = norm(S.ans[qid]); return !!a && [k.a, ...k.acc].some(v => norm(v) === a) }
+function isReleased(sec, qid) {
+  if (!isLive()) return !!S.practice[sec];             // practice: after "Check my answers"
+  return !!S.releasedAll[sec] || (S.released[sec] || []).includes(qid);
+}
+function locked(sec) { return paused || !!S.submitted[sec] }
+function submit(sec) {
+  S.submitted[sec] = true; save();
+  send('submit', { section: sec, snapshot: snapshot() });
+  if (!isLive()) { S.practice[sec] = true; save(); awardRevealed(sec) }
+  render();
+}
+function awardRevealed(sec) {
+  const n = SECTION_Q[sec].filter(correct).length;
+  const key = 'rev-' + sec; if (S.done[key]) return; S.done[key] = true; save();
+  if (n) addXP(n * 20, `${n} correct`);
+  // Badges and celebration only for a genuinely good result (at least 75% correct)
+  if (n >= Math.ceil(SECTION_Q[sec].length * .75)) { if (sec === 'reading') award('tfng'); if (sec === 'listening') award('listen') }
+}
+function retry(sec, fromTeacher) {
+  S.submitted[sec] = false; S.practice[sec] = false; S.released[sec] = []; S.releasedAll[sec] = false; S.done['rev-' + sec] = false;
+  if (sec === 'listening' && fromTeacher) S.extraPlays += 1;
+  save(); render(); if (fromTeacher) toast('Mrs Sarra allowed a new attempt — revise your answers');
+}
+function feedbackHTML(qid) {
+  const k = K.keys[qid]; const ok = correct(qid);
+  return `<div class="fb ${ok ? 'ok' : 'bad'}"><b>${ok ? '✓ Correct' : '✗ Correct answer: ' + esc(k.a)}</b> — ${esc(k.ex)}</div>`;
+}
+
+// =====================================================================
+// Drag & drop engine (mouse, touch, and tap-to-place)
+// =====================================================================
+let picked = null;
+function dnd(root, onDrop) {
+  root.querySelectorAll('.tok[data-t]').forEach(t => {
+    t.addEventListener('pointerdown', e => {
+      if (t.classList.contains('ok')) return;
+      const sx = e.clientX, sy = e.clientY; let g = null;
+      const mv = ev => {
+        if (!g && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 6) { g = t.cloneNode(true); g.classList.add('ghost'); document.body.appendChild(g); t.classList.add('dragging') }
+        if (g) { g.style.left = ev.clientX - 20 + 'px'; g.style.top = ev.clientY - 16 + 'px'; root.querySelectorAll('[data-z]').forEach(z => z.classList.toggle('hot', hit(z, ev))) }
+      };
+      const up = ev => {
+        removeEventListener('pointermove', mv); removeEventListener('pointerup', up);
+        if (g) { g.remove(); t.classList.remove('dragging'); const z = [...root.querySelectorAll('[data-z]')].find(z => hit(z, ev)); root.querySelectorAll('.hot').forEach(z => z.classList.remove('hot')); if (z) onDrop(t.dataset.t, z.dataset.z) }
+        else { root.querySelectorAll('.tok.sel').forEach(x => x !== t && x.classList.remove('sel')); t.classList.toggle('sel'); picked = t.classList.contains('sel') ? t.dataset.t : null }
+      };
+      addEventListener('pointermove', mv); addEventListener('pointerup', up);
+    });
+  });
+  root.querySelectorAll('[data-z]').forEach(z => z.addEventListener('click', e => { if (picked && !e.target.closest('.tok')) { const p = picked; picked = null; onDrop(p, z.dataset.z) } }));
+}
+const hit = (z, e) => { const r = z.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom };
+
+// Generic "sort into boxes" exercise with instant feedback
+function sortExercise({ id, items, zones, xp = 10, onComplete }) {
+  const st = S.done[id] || (S.done[id] = { placed: {}, tries: {} });
+  const html = `<div class="bank" data-z="bank">${items.filter(i => !st.placed[i.id]).map(i => `<span class="tok" data-t="${i.id}">${esc(i.text)}</span>`).join('') || '<span class="tiny muted">All placed — well done!</span>'}</div>
+    <div class="grid ${zones.length > 3 ? 'g4' : 'g3'}" style="margin-top:14px">${zones.map(z => `<div class="zone" data-z="${z.id}"><h4>${esc(z.label)}</h4>${z.sub ? `<div class="tiny muted" style="margin:-4px 0 8px">${esc(z.sub)}</div>` : ''}<div class="tokwrap">${items.filter(i => st.placed[i.id] === z.id).map(i => `<span class="tok ok">${esc(i.text)}</span>`).join('')}</div></div>`).join('')}</div>`;
+  return { html, bind: root => dnd(root, (tid, zid) => {
+    if (zid === 'bank') return;
+    const it = items.find(i => i.id === tid);
+    if (it.z === zid) {
+      st.placed[tid] = zid; if (!st.tries[tid]) addXP(xp); save();
+      send('practice', { ex: id, item: tid, ok: true });
+      if (items.every(i => st.placed[i.id])) { onComplete && onComplete(); confetti() }
+      render();
+    } else {
+      st.tries[tid] = (st.tries[tid] || 0) + 1; save(); send('practice', { ex: id, item: tid, ok: false });
+      const el = root.querySelector(`.tok[data-t="${tid}"]`); el.classList.add('bad'); setTimeout(() => el.classList.remove('bad'), 600);
+      if (it.why && st.tries[tid] >= 2) toast('Tip: ' + it.why);
+    }
+  }) };
+}
+
+// =====================================================================
+// Slides
+// =====================================================================
+const A = C.acts;
+const CH = [
+  { n: 0, t: 'Welcome', m: '' }, { n: 1, t: 'Your IELTS goals', m: '00–10' }, { n: 2, t: 'IELTS format & scoring', m: '10–20' },
+  { n: 3, t: 'Speaking baseline', m: '20–35' }, { n: 4, t: 'Reading: True / False / Not Given', m: '35–55' },
+  { n: 5, t: 'Listening: predict & avoid distractors', m: '55–70' }, { n: 6, t: 'Writing Task 1: formal letter', m: '70–85' }, { n: 7, t: 'Feedback & homework', m: '85–90' }];
+
+const SLIDES = [
+// ---------------- 0. Welcome
+{ id: 'welcome', ch: 0, render: () => `
+  <div class="hero"><div class="eyebrow" style="color:#8FD3CD">IELTS General Training · Session 01</div>
+    <h1>IELTS Foundations &amp; Diagnostic Practice</h1>
+    <p style="max-width:620px;font-size:1.08rem">Over the next 90 minutes you'll discover how the test works, set your goals, and try every skill. Earn XP and badges as you go.</p>
+    <div class="row" style="margin-top:18px;gap:18px">${Object.values(BADGES).map(b => `<span class="heroic" title="${b[1]}">${ic(b[0], 22)}</span>`).join('')}</div></div>
+  <div class="grid g2" style="margin-top:22px">
+    <div class="card"><label class="lab">Your first name</label><input class="input" id="nm" value="${esc(S.name)}" placeholder="e.g. Anna" maxlength="40"></div>
+    <div class="card"><label class="lab">How are you studying today?</label>
+      <div class="grid g2">
+        <button class="mode ${S.mode === 'practice' ? 'on' : ''}" data-mode="practice"><div class="mic">${ic('laptop', 26)}</div><b>Practise on my own</b><div class="small muted">Instant feedback after you check your answers.</div></button>
+        <button class="mode ${S.mode === 'live' ? 'on' : ''}" data-mode="live"><div class="mic">${ic('users', 26)}</div><b>Live lesson with Mrs Sarra</b><div class="small muted">Join on Teams. Corrections appear when she releases them.</div></button>
+      </div>
+      ${S.mode === 'live' ? `<div style="margin-top:12px"><label class="lab">Class code (from Mrs Sarra)</label><input class="input" id="room" value="${esc(S.room)}" placeholder="e.g. ANNA-01" maxlength="24" style="max-width:220px;text-transform:uppercase"></div>` : ''}
+    </div></div>
+  <p class="tiny muted" style="margin-top:14px">This is original training material, not an official or calibrated IELTS test. Your progress is saved on this device.</p>`,
+  bind: r => {
+    r.querySelector('#nm').oninput = e => { S.name = e.target.value.trim(); save() };
+    r.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { S.mode = b.dataset.mode; save(); render(); renderConn() });
+    const rm = r.querySelector('#room'); if (rm) rm.oninput = e => { S.room = e.target.value.trim().toUpperCase(); save() };
+  },
+  canNext: () => S.name && S.mode && (S.mode === 'practice' || S.room) ? true : 'Enter your name and choose how you are studying' + (S.mode === 'live' ? ' (and the class code)' : ''),
+  leave: () => { if (isLive()) connect() } },
+
+// ---------------- 1. Goals
+{ id: 'objectives', ch: 1, render: () => `
+  ${eb(1)}<h1>Today's journey</h1><p class="lead">By the end of this session you will be able to:</p>
+  <div class="card">${C.lesson.objectives.map((o, i) => `<div class="obj" style="animation-delay:${i * .12}s"><span class="k">${i + 1}</span><span>${esc(o)}</span></div>`).join('')}
+  <div class="timeline">${C.lesson.schedule.map(s => `<div><b>${s.minutes} min</b>${esc(s.activity)}</div>`).join('')}</div></div>` },
+{ id: 'goals', ch: 1, render: () => {
+  const v = id => esc(S.ans[id] || '');
+  const band = (S.ans.P2b || '6.5');
+  return `${eb(1)}<h1>My IELTS goals</h1><p class="lead">Tell Mrs Sarra where you're heading. ${isLive() ? 'She can see your answers as you type.' : ''}</p>
+  <div class="grid g2">
+    <div class="card col"><label class="lab">1. Why are you taking IELTS General Training?</label>
+      <div class="chips" data-multi="P1c">${['Work', 'Migration / visa', 'Study / training', 'Professional registration', 'Personal goal'].map(c => `<span class="chip ${(S.ans.P1c || '').split('|').includes(c) ? 'on' : ''}" data-v="${c}">${c}</span>`).join('')}</div>
+      <textarea class="input" data-q="P1" placeholder="Tell me more…" rows="2">${v('P1')}</textarea></div>
+    <div class="card col"><label class="lab">2. What overall band do you need?</label>
+      <div class="range"><input type="range" min="4" max="9" step="0.5" value="${band}" data-band><span class="bandv" id="bandv">${band}</span></div>
+      <textarea class="input" data-q="P2" placeholder="Minimum for each skill, e.g. L 6.5, R 6.5, W 6, S 6" rows="2">${v('P2')}</textarea></div>
+    <div class="card col"><label class="lab">3. When do you intend to sit the test?</label>
+      <input class="input" type="month" data-q="P3" value="${v('P3')}">
+      <label class="lab" style="margin-top:6px">4. Have you taken IELTS before?</label>
+      <div class="chips" data-single="P4c">${['No, never', 'Yes, once', 'Yes, more than once'].map(c => `<span class="chip ${S.ans.P4c === c ? 'on' : ''}" data-v="${c}">${c}</span>`).join('')}</div>
+      <input class="input" data-q="P4" placeholder="If yes: when, and your scores" value="${v('P4')}"></div>
+    <div class="card col"><label class="lab">5. Which skills are most challenging? <span class="muted small">Drag to rank: hardest at the top</span></label>
+      <div id="rank" class="col" style="gap:6px">${(S.ans.P5 ? S.ans.P5.split(' > ') : ['Listening', 'Reading', 'Writing', 'Speaking']).map((s, i) => `<div class="tok" data-r="${s}" draggable="true" style="display:flex;justify-content:space-between"><span><b>${i + 1}.</b> ${s}</span><span class="muted">${ic('grip', 16)}</span></div>`).join('')}</div>
+      <label class="lab" style="margin-top:6px">6. How much time can you study each week?</label>
+      <div class="range"><input type="range" min="1" max="20" step="1" value="${parseInt(S.ans.P6) || 5}" data-hours><span class="bandv" id="hv" style="font-size:1.2rem;min-width:90px">${parseInt(S.ans.P6) || 5} h/week</span></div></div>
+  </div>`},
+  bind: r => {
+    r.querySelectorAll('[data-q]').forEach(el => { el.oninput = () => setAns(el.dataset.q, el.value, 'editing'); el.onchange = el.onblur = () => setAns(el.dataset.q, el.value, 'saved') });
+    r.querySelectorAll('[data-multi] .chip').forEach(c => c.onclick = () => { c.classList.toggle('on'); const box = c.parentNode; setAns(box.dataset.multi, [...box.querySelectorAll('.on')].map(x => x.dataset.v).join('|'), 'saved') });
+    r.querySelectorAll('[data-single] .chip').forEach(c => c.onclick = () => { c.parentNode.querySelectorAll('.chip').forEach(x => x.classList.remove('on')); c.classList.add('on'); setAns(c.parentNode.dataset.single, c.dataset.v, 'saved') });
+    const b = r.querySelector('[data-band]'); b.oninput = () => { r.querySelector('#bandv').textContent = b.value }; b.onchange = () => setAns('P2b', b.value, 'saved');
+    const h = r.querySelector('[data-hours]'); h.oninput = () => { r.querySelector('#hv').textContent = h.value + ' h/week' }; h.onchange = () => setAns('P6', h.value + ' hours/week', 'saved');
+    let drag = null; const rank = r.querySelector('#rank');
+    rank.querySelectorAll('[data-r]').forEach(el => {
+      el.ondragstart = () => { drag = el; el.classList.add('dragging') }; el.ondragend = () => { el.classList.remove('dragging'); commitRank() };
+      el.ondragover = e => { e.preventDefault(); if (drag && drag !== el) { const after = e.offsetY > el.offsetHeight / 2; rank.insertBefore(drag, after ? el.nextSibling : el) } };
+      el.onclick = () => { const p = el.previousElementSibling; if (p) { rank.insertBefore(el, p); commitRank() } };
+    });
+    function commitRank() { const order = [...rank.querySelectorAll('[data-r]')].map(x => x.dataset.r); rank.querySelectorAll('[data-r] b').forEach((b, i) => b.textContent = i + 1 + '.'); setAns('P5', order.join(' > '), 'saved') }
+  },
+  leave: () => { if (!S.ans.P5) setAns('P5', 'Listening > Reading > Writing > Speaking', 'saved'); if (!S.ans.P2b) setAns('P2b', '6.5', 'saved'); if (Object.keys(S.ans).filter(k => k.startsWith('P')).length >= 4) award('goal') } },
+
+// ---------------- 2. Format
+{ id: 'format-cards', ch: 2, render: () => `${eb(2)}<h1>Four skills, one test</h1><p class="lead">Tap each card to discover its structure and timing.</p>
+  <div class="grid g4">${A['s01-format'].rows.map((r, i) => `<div class="flip" data-f="${i}"><div class="in"><div class="fa"><div class="em">${ic(['headphones', 'book', 'pen', 'mic'][i], 30)}</div><h3>${esc(r[0])}</h3><span class="tiny" style="color:#8FD3CD">Tap to flip</span></div>
+    <div class="fb"><div class="tag">${esc(r[0])}</div><p style="font-weight:700;margin:10px 0 4px">${esc(r[1])}</p><p class="muted small row" style="margin:0;gap:6px">${ic('clock', 15)} ${esc(r[2])}</p></div></div></div>`).join('')}</div>
+  <div class="card" style="margin-top:18px"><h3>Key facts</h3><ul>${A['s01-format'].notes.map(n => `<li style="margin-bottom:6px">${esc(n)}</li>`).join('')}</ul></div>`,
+  bind: r => r.querySelectorAll('.flip').forEach(f => f.onclick = () => { f.classList.toggle('f'); const k = 'flip' + f.dataset.f; if (!S.done[k]) { S.done[k] = 1; save(); addXP(5) } }) },
+{ id: 'format-match', ch: 2, render: () => { const ex = fmtMatch(); return `${eb(2)}<h1>Match the structure</h1><p class="lead">Drag each card to the right skill. Tap a card, then tap a box, if you prefer.</p>${ex.html}` }, bind: r => fmtMatch().bind(r) },
+{ id: 'format-quiz', ch: 2, render: () => `${eb(2)}<h1>Quick check</h1><p class="lead">Choose the best answer. You'll see the result straight away.</p><div class="card">${FQ.map((q, i) => mcq(q, i)).join('')}</div>`,
+  bind: r => bindMcq(r, FQ, 'fq', () => award('format')) },
+
+// ---------------- 3. Speaking
+{ id: 'speak-intro', ch: 3, render: () => `${eb(3)}<h1>Speaking baseline</h1><p class="lead">${isLive() ? 'Mrs Sarra will interview you on <b>Microsoft Teams</b>. Keep this page open — the cue cards and timers appear here.' : 'Practise the three parts on your own. Use the timers and, if you like, record yourself to listen back.'}</p>
+  <div class="grid g3">${[['1', 'Interview', A['s01-speaking'].part1.timeMinutes + ' min', 'Familiar topics: work, routine, free time.'], ['2', 'Long turn', '3–4 min', '1 minute to prepare, up to 2 minutes to speak.'], ['3', 'Discussion', A['s01-speaking'].part3.timeMinutes + ' min', 'More abstract questions linked to Part 2.']].map(p => `<div class="card"><div class="tag">Part ${p[0]}</div><h3 style="margin-top:10px">${p[1]}</h3><p class="muted small" style="margin:0">${p[2]} · ${p[3]}</p></div>`).join('')}</div>
+  <div class="info" style="margin-top:16px"><b>Tip:</b> extend every answer — give a reason, an example, or a comparison. Mrs Sarra won't correct you during the interview; she will take notes.</div>` },
+{ id: 'speak-p1', ch: 3, render: () => { const qs = A['s01-speaking'].part1.questions; const i = (S.done.p1i || 0) % qs.length;
+  return `${eb(3)}<div class="tag">Part 1 · Interview</div><h1 style="margin-top:8px">Let's talk about you</h1>
+  <div class="card"><div class="tiny muted">Question ${i + 1} of ${qs.length}</div><div class="qcar">“${esc(qs[i])}”</div>
+  <div class="row"><button class="btn" id="p1prev">←</button><button class="btn teal" id="p1next">Next question →</button><span class="spacer"></span>${recorderHTML('p1')}</div></div>
+  <div class="grid g2" style="margin-top:14px"><div class="card small"><b>Extend with:</b> because… / for example… / whereas… / I used to…, but now…</div><div class="card small"><b>Avoid:</b> one-word answers, memorised speeches.</div></div>` },
+  bind: r => { r.querySelector('#p1next').onclick = () => { S.done.p1i = (S.done.p1i || 0) + 1; save(); render() }; r.querySelector('#p1prev').onclick = () => { S.done.p1i = Math.max(0, (S.done.p1i || 0) - 1); save(); render() }; bindRecorder(r, 'p1') } },
+{ id: 'speak-p2', ch: 3, render: () => { const p = A['s01-speaking'].part2;
+  return `${eb(3)}<div class="tag">Part 2 · Long turn</div><h1 style="margin-top:8px">Your cue card</h1>
+  <div class="grid g2"><div class="cue"><b style="font-size:1.15rem">${esc(p.topic)}</b><p style="margin:12px 0 4px">You should say:</p><ul style="margin:0">${p.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p style="margin:8px 0 0">${esc(p.final)}</p></div>
+  <div class="card col"><div class="bigtimer"><div class="dial" id="dial"><span id="dialt">1:00</span></div><div class="col" style="gap:8px"><b id="phase">Ready?</b>
+    <button class="btn teal" id="prep">${ic('clock', 16)} Start 1-min preparation</button><button class="btn" id="talk">${ic('mic', 16)} Start 2-min talk</button></div></div>
+    <label class="lab">Preparation notes</label><textarea class="input" data-q="S2notes" rows="5" placeholder="Key words only…">${esc(S.ans.S2notes || '')}</textarea>${recorderHTML('p2')}</div></div>
+  <div class="info" style="margin-top:14px"><b>Follow-up question:</b> ${esc(p.followUp)}</div>` },
+  bind: r => { const p = A['s01-speaking'].part2; r.querySelectorAll('[data-q]').forEach(el => { el.oninput = () => setAns(el.dataset.q, el.value, 'editing'); el.onblur = () => setAns(el.dataset.q, el.value, 'saved') });
+    r.querySelector('#prep').onclick = () => dial(r, p.prepSeconds, 'Preparing — make notes', () => { r.querySelector('#phase').textContent = 'Time to speak!'; toast('Preparation over — start speaking') });
+    r.querySelector('#talk').onclick = () => dial(r, p.speakSeconds, 'Speaking…', () => { r.querySelector('#phase').textContent = 'Well done!'; if (!S.done.p2) { S.done.p2 = 1; save(); addXP(30, 'long turn') } }); bindRecorder(r, 'p2') } },
+{ id: 'speak-p3', ch: 3, render: () => `${eb(3)}<div class="tag">Part 3 · Discussion</div><h1 style="margin-top:8px">Let's think more broadly</h1>
+  <div class="grid g2">${A['s01-speaking'].part3.questions.map((q, i) => `<div class="card"><div class="tag lock">Q${i + 1}</div><p style="font-family:var(--serif);font-size:1.2rem;margin:10px 0 0">${esc(q)}</p></div>`).join('')}</div>
+  <div class="card small" style="margin-top:14px"><b>Useful language:</b> It depends on… · On the one hand… on the other… · A good example of this is… · I'd argue that… ${recorderHTML('p3')}</div>`,
+  bind: r => bindRecorder(r, 'p3'), leave: () => { if (S.done.p2) award('speak') } },
+
+// ---------------- 4. Reading
+{ id: 'tfng-learn', ch: 4, render: () => `${eb(4)}<h1>True, False or Not Given?</h1><p class="lead">Every answer must come from the text — not from what you know or think is likely.</p>
+  <div class="grid g3">${[['TRUE', 'checkc', 'The text agrees with the statement (often using different words — a paraphrase).', 'var(--ok)'], ['FALSE', 'xc', 'The text says the opposite. It contradicts the statement.', 'var(--bad)'], ['NOT GIVEN', 'helpc', 'The text doesn\'t say. You cannot know from the information given.', 'var(--mut)']].map(x => `<div class="card" style="border-top:5px solid ${x[3]}"><div style="color:${x[3]}">${ic(x[1], 32)}</div><h3>${x[0]}</h3><p class="small muted" style="margin:0">${x[2]}</p></div>`).join('')}</div>
+  <div class="card" style="margin-top:16px"><div class="tag">Strategy</div><ol style="margin:10px 0 0"><li><b>Skim</b> the notice for the general topic (30 seconds).</li><li>Underline the <b>key words</b> in each statement.</li><li><b>Scan</b> for those words or their synonyms.</li><li>Read that sentence carefully. Agrees → T. Contradicts → F. Missing → NG.</li></ol></div>` },
+{ id: 'tfng-sort', ch: 4, render: () => { const ex = tfngPractice(); return `${eb(4)}<h1>Warm-up: sort the statements</h1>
+  <div class="card" style="margin-bottom:14px"><div class="tag">Riverside Leisure Centre</div><p style="margin:8px 0 0">The swimming pool is open from 7 a.m. to 9 p.m. every day except Monday. Children under 12 must be accompanied by an adult. Lockers are free to use, but towels can be hired for £2.</p></div>${ex.html}` }, bind: r => tfngPractice().bind(r) },
+{ id: 'reading', ch: 4, render: renderReading, bind: bindReading },
+
+// ---------------- 5. Listening
+{ id: 'predict', ch: 5, render: () => { const ex = predictEx(); return `${eb(5)}<h1>Predict before you listen</h1><p class="lead">You get 30 seconds to read the form. Decide what <b>type</b> of answer each gap needs. Drag each gap to the right type.</p>${ex.html}` }, bind: r => predictEx().bind(r) },
+{ id: 'distractors', ch: 5, render: () => `${eb(5)}<h1>Watch out for distractors</h1><p class="lead">Speakers often mention a wrong answer first, then correct it. Listen to each speaker and choose the information that is finally confirmed.</p>
+  <div class="grid g2">${DIS.map((d, i) => `<div class="card"><div class="row" style="justify-content:space-between"><div class="tag">Speaker ${i + 1}</div><span class="tiny muted">${(S.done['disp' + i] || 0)} listen${S.done['disp' + i] === 1 ? '' : 's'}</span></div>
+    <div class="row" style="margin:14px 0"><button class="clip" data-clip="${i}" aria-label="Play speaker ${i + 1}">${ic('play', 18)}</button><div class="clipwave">${Array.from({ length: 28 }, (_, k) => `<i style="height:${25 + Math.abs(Math.sin((k + i * 3) * 1.3) * 65)}%"></i>`).join('')}</div></div>
+    ${S.done['dis' + i] === d.a ? `<p class="small muted" style="margin:0 0 10px"><b>The speaker said:</b> “${esc(d.s)}”</p>` : ''}<div class="chips" data-dis="${i}">${d.o.map(o => `<span class="chip ${S.done['dis' + i] === o ? (o === d.a ? 'on' : '') : ''}" data-v="${esc(o)}">${esc(o)}</span>`).join('')}</div><div class="small" id="dis${i}">${S.done['dis' + i] === d.a ? '<div class="fb ok">✓ ' + d.why + '</div>' : ''}</div></div>`).join('')}</div>`,
+  bind: r => { r.querySelectorAll('[data-clip]').forEach(b => b.onclick = () => { const i = +b.dataset.clip, d = DIS[i];
+      if (!TTS.ok) return toast('Your browser cannot play this clip. Try Chrome or Safari.');
+      if (b.classList.contains('on')) { TTS.stop(); b.classList.remove('on'); b.innerHTML = ic('play', 18); return }
+      r.querySelectorAll('.clip.on').forEach(x => { x.classList.remove('on'); x.innerHTML = ic('play', 18) });
+      b.classList.add('on'); b.innerHTML = ic('pause', 18); S.done['disp' + i] = (S.done['disp' + i] || 0) + 1; save();
+      TTS.say([[d.v, d.s]], { onEnd: () => { b.classList.remove('on'); b.innerHTML = ic('play', 18) } }) });
+    r.querySelectorAll('[data-dis] .chip').forEach(c => c.onclick = () => { const i = +c.parentNode.dataset.dis, d = DIS[i];
+    if (c.dataset.v === d.a) { if (S.done['dis' + i] !== d.a) addXP(10); S.done['dis' + i] = d.a; save(); render() } else { c.classList.add('bad'); r.querySelector('#dis' + i).innerHTML = `<div class="fb bad">✗ That's the distractor — listen for what comes next.</div>` } }) }, leave: () => TTS.stop() },
+{ id: 'listening', ch: 5, render: renderListening, bind: bindListening, leave: () => TTS.stop() },
+
+// ---------------- 6. Writing
+{ id: 'register', ch: 6, render: () => { const ex = registerEx(); return `${eb(6)}<h1>Formal or informal?</h1><p class="lead">A letter of complaint to a course organiser you don't know needs a <b>formal</b> register. Sort the phrases.</p>${ex.html}` }, bind: r => registerEx().bind(r) },
+{ id: 'salutation', ch: 6, render: () => { const ex = saluteEx(); return `${eb(6)}<h1>Start and finish correctly</h1><p class="lead">Match each closing to the right opening.</p>${ex.html}<div class="info small" style="margin-top:14px">Rule: <b>Dear Sir or Madam</b> → <b>Yours faithfully</b> · <b>Dear Mr/Ms + name</b> → <b>Yours sincerely</b></div>` }, bind: r => saluteEx().bind(r) },
+{ id: 'task', ch: 6, render: () => { const w = A['s01-writing']; return `${eb(6)}<h1>Your writing task</h1>
+  <div class="card" style="border-left:6px solid var(--teal)"><p style="font-size:1.08rem;margin-top:0">${esc(w.situation)}</p><p><b>${esc(w.instruction)}</b> In your letter:</p><ul>${w.bullets.map(b => `<li style="margin-bottom:4px">${esc(b)}</li>`).join('')}</ul>
+  <p class="small muted" style="margin:0">Write at least ${w.minWords} words. You do NOT need to write any addresses. Begin your letter as follows: <i>Dear Sir or Madam,</i></p></div>
+  <div class="grid g3" style="margin-top:16px">${[['Who?', 'The course organiser — someone you don\'t know.'], ['Why?', 'To complain politely and suggest improvements.'], ['Register?', 'Formal: no contractions, polite requests, Yours faithfully.']].map(x => `<div class="card"><h3>${x[0]}</h3><p class="small muted" style="margin:0">${x[1]}</p></div>`).join('')}</div>` } },
+{ id: 'plan', ch: 6, render: () => { const ex = planEx(); return `${eb(6)}<h1>Build a plan</h1><p class="lead">One paragraph per bullet point. Drag each idea into the paragraph where it belongs.</p>${ex.html}` }, bind: r => planEx().bind(r) },
+{ id: 'opening', ch: 6, render: renderOpening, bind: bindOpening },
+
+// ---------------- 7. Wrap-up
+{ id: 'homework', ch: 7, render: () => `${eb(7)}<h1>Homework</h1><p class="lead">Complete these before the next session.</p>
+  <div class="card">${A['s01-feedback'].tasks.map((t, i) => `<label class="check ${S.done['hw' + i] ? 'ok' : ''}" style="cursor:pointer"><span class="b">${S.done['hw' + i] ? ic('check', 14) : ''}</span><input type="checkbox" data-hw="${i}" ${S.done['hw' + i] ? 'checked' : ''} hidden><span>${esc(t)}</span></label>`).join('')}</div>
+  <div class="card col" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Full letter (20 minutes)</h3><div class="row"><span id="hwt" class="timerchip" style="display:none"></span><button class="btn sm teal" id="hwstart">${ic('clock', 15)} Start 20-min timer</button></div></div>
+    <textarea class="editor" data-q="HWletter" placeholder="Dear Sir or Madam,">${esc(S.ans.HWletter || S.ans.W1 || '')}</textarea><div class="wc"><span><b id="hwwc">${words(S.ans.HWletter || S.ans.W1)}</b> words · target 150+</span><span>Saved on this device${isLive() ? ' and shared with Mrs Sarra' : ''}</span></div></div>
+  <div class="grid g2" style="margin-top:16px">${[0, 1].map(i => `<div class="card col"><label class="lab">Error pattern ${i + 1}</label><input class="input" data-q="ERR${i}" value="${esc(S.ans['ERR' + i] || '')}" placeholder="e.g. I chose False when the text didn't mention it"><label class="lab">My strategy</label><input class="input" data-q="STR${i}" value="${esc(S.ans['STR' + i] || '')}" placeholder="e.g. Ask: does the text actually say the opposite?"></div>`).join('')}</div>
+  <div class="card" style="margin-top:16px"><h3>Speaking homework</h3><p class="muted small" style="margin-top:0">Describe a skill you would like to learn (1–2 minutes).</p>${recorderHTML('hw', true)}</div>`,
+  bind: r => { r.querySelectorAll('[data-hw]').forEach(c => c.parentNode.onclick = e => { e.preventDefault(); const i = c.dataset.hw; S.done['hw' + i] = !S.done['hw' + i]; save(); send('ans', { qid: 'HW' + i, value: S.done['hw' + i] ? 'done' : '', state: 'saved' }); render() });
+    r.querySelectorAll('[data-q]').forEach(el => { el.oninput = () => { setAns(el.dataset.q, el.value, 'editing'); if (el.dataset.q === 'HWletter') r.querySelector('#hwwc').textContent = words(el.value) }; el.onblur = () => setAns(el.dataset.q, el.value, 'saved') });
+    r.querySelector('#hwstart').onclick = () => { S.done.hwEnd = Date.now() + 20 * 60000; save(); hwTick(r) }; hwTick(r); bindRecorder(r, 'hw') } },
+{ id: 'summary', ch: 7, render: () => { const rs = SECTION_Q.reading.filter(correct).length, ls = SECTION_Q.listening.filter(correct).length;
+  const relR = isReleased('reading', 'R1') || S.releasedAll.reading, relL = isReleased('listening', 'L1') || S.releasedAll.listening;
+  return `${eb(7)}<h1>${esc(S.name || 'Your')} — Session 01 summary</h1>
+  <div class="score"><div class="scorebox"><div class="v">${S.xp}</div><div class="l">XP earned</div></div><div class="scorebox"><div class="v">${Math.floor(S.xp / 200) + 1}</div><div class="l">Level</div></div>
+    <div class="scorebox"><div class="v">${relR ? rs + '/8' : '—'}</div><div class="l">Reading practice</div></div><div class="scorebox"><div class="v">${relL ? ls + '/10' : '—'}</div><div class="l">Listening practice</div></div></div>
+  <div class="card" style="margin-top:16px"><h3>Badges</h3><div class="grid g4">${Object.entries(BADGES).map(([k, b]) => `<div class="row" style="opacity:${S.badges.includes(k) ? 1 : .35}"><span class="bm got" style="width:46px;height:46px;${S.badges.includes(k) ? '' : 'filter:grayscale(1)'}">${ic(b[0], 22)}</span><div><b>${b[1]}</b><div class="tiny muted">${b[2]}</div></div></div>`).join('')}</div></div>
+  <p class="tiny muted">These practice scores are not IELTS bands. Mrs Sarra will give you estimated bands only when there is enough evidence.</p>
+  <div class="row"><button class="btn" onclick="print()">${ic('printer', 16)} Print / save as PDF</button>${!isLive() ? '<button class="btn" id="reset">Start again</button>' : ''}</div>` },
+  bind: r => { if (finishedSession()) award('finish'); const b = r.querySelector('#reset'); if (b) b.onclick = () => { if (confirm('Clear all your answers and XP on this device?')) { localStorage.removeItem(STORE); location.reload() } } } },
+];
+
+// ---------------- helpers for slides
+function eb(ch) { const c = CH[ch]; return `<div class="eyebrow">Chapter ${ch} · ${esc(c.t)}${c.m ? `<span class="t">${c.m} min</span>` : ''}</div>` }
+
+const fmtMatch = () => sortExercise({ id: 'fmt', zones: A['s01-format'].rows.map((r, i) => ({ id: 'z' + i, label: r[0].replace('General Training ', 'GT ') })),
+  items: [['4 parts / 40 questions', 0], ['Approx. 30 min + review', 0], ['3 sections / 40 questions', 1], ['60 minutes, no extra time', 1], ['Task 1 letter + Task 2 essay', 2], ['Task 2 counts twice as much', 2], ['Interview, long turn, discussion', 3], ['11–14 minutes', 3]].map((x, i) => ({ id: 'f' + i, text: x[0], z: 'z' + x[1] })) });
+const FQ = [
+  { q: 'Which two papers are different in Academic and General Training?', o: ['Listening and Speaking', 'Reading and Writing', 'Writing and Speaking'], a: 1, why: 'Listening and Speaking are the same for both versions.' },
+  { q: 'How many words must you write in Writing Task 1?', o: ['At least 100', 'At least 150', 'At least 250'], a: 1, why: 'Task 1 needs at least 150 words in about 20 minutes.' },
+  { q: 'Which Writing task carries more weight?', o: ['Task 1', 'They are equal', 'Task 2'], a: 2, why: 'Task 2 carries twice the weight of Task 1.' },
+  { q: 'Your overall band is based on…', o: ['Your best skill', 'All four skills', 'Reading and Writing only'], a: 1, why: 'The overall band combines all four skills; required scores depend on your purpose.' }];
+function mcq(q, i) { const st = S.done['fq' + i]; return `<div class="q ${st != null ? (st === q.a ? 'r-ok' : '') : ''}"><span class="n">${i + 1}</span><div class="qb"><b>${esc(q.q)}</b><div class="opts" data-m="${i}">${q.o.map((o, j) => `<button class="opt ${st === j ? 'on' : ''}" data-j="${j}" ${st === q.a ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>${st === q.a ? `<div class="fb ok">✓ ${esc(q.why)}</div>` : st != null ? '<div class="fb bad">✗ Not quite — try again.</div>' : ''}</div></div>` }
+function bindMcq(r, Q, pre, done) { r.querySelectorAll('[data-m] .opt').forEach(b => b.onclick = () => { const i = +b.parentNode.dataset.m, j = +b.dataset.j; const first = S.done[pre + i] == null; S.done[pre + i] = j; save(); send('practice', { ex: pre + i, ok: j === Q[i].a }); if (j === Q[i].a && first) addXP(10); render(); if (Q.every((q, k) => S.done[pre + k] === q.a)) done() }) }
+
+const tfngPractice = () => sortExercise({ id: 'tfp', zones: [{ id: 'T', label: 'True' }, { id: 'F', label: 'False' }, { id: 'NG', label: 'Not Given' }],
+  items: [['The pool is closed on Mondays.', 'T', 'It opens "every day except Monday".'], ['A ten-year-old may swim without an adult.', 'F', 'Under-12s must be accompanied.'], ['You do not pay to use a locker.', 'T', '"Lockers are free" — a paraphrase.'],
+    ['Towels are provided free of charge.', 'F', 'Towels cost £2 to hire.'], ['The centre has a café.', 'NG', 'A café is never mentioned.'], ['The pool is busiest in the evening.', 'NG', 'The text gives no information about busy times.']].map((x, i) => ({ id: 't' + i, text: x[0], z: x[1], why: x[2] })) });
+
+const PTYPES = [['name', 'A name (spelled)'], ['noun', 'A noun / short phrase'], ['date', 'A date'], ['number', 'A number / time / price']];
+const predictEx = () => sortExercise({ id: 'pred', zones: PTYPES.map(([id, l]) => ({ id, label: l })),
+  items: A['s01-listening'].questions.map((q, i) => ({ id: q.id, text: q.id + ' · ' + q.prompt.replace('___', '…'), z: ['name', 'noun', 'date', 'number', 'number', 'number', 'noun', 'noun', 'name', 'number'][i] })), xp: 5 });
+const DIS = [
+  { v: 'f', s: "I booked for Tuesday… oh no, sorry, it's actually Thursday.", o: ['Tuesday', 'Thursday'], a: 'Thursday', why: 'The speaker corrects herself: “actually Thursday”.' },
+  { v: 'm', s: "It used to cost thirty pounds, but this month it's only twenty-five.", o: ['£30', '£25'], a: '£25', why: '“used to” signals old information. The current price is £25.' },
+  { v: 'f', s: "Is it on the second floor? No, the first. The second floor is the gym.", o: ['first floor', 'second floor'], a: 'first floor', why: 'The second speaker rejects “second” and confirms “first”.' },
+  { v: 'm', s: "Bring a notebook. A laptop is optional.", o: ['notebook', 'laptop'], a: 'notebook', why: '“optional” means not required — the essential item is the notebook.' }];
+
+const registerEx = () => sortExercise({ id: 'reg', zones: [{ id: 'F', label: 'Formal ✓ use it' }, { id: 'I', label: 'Informal ✗ avoid it' }],
+  items: [['I am writing to express my concern about…', 'F'], ['Hi there!', 'I'], ['I would be grateful if you could…', 'F'], ["Can't wait to hear from you!", 'I'], ['I was disappointed to find that…', 'F'], ['The course was a total disaster lol', 'I'], ['I look forward to hearing from you.', 'F'], ['Cheers,', 'I']].map((x, i) => ({ id: 'g' + i, text: x[0], z: x[1] })) });
+const saluteEx = () => sortExercise({ id: 'sal', zones: [{ id: 'a', label: 'Dear Sir or Madam,' }, { id: 'b', label: 'Dear Ms Patel,' }, { id: 'c', label: 'Hi Tom,' }],
+  items: [['Yours faithfully,', 'a'], ['Yours sincerely,', 'b'], ['Best wishes,', 'c']].map((x, i) => ({ id: 's' + i, text: x[0], z: x[1] })), onComplete: () => { } });
+const planEx = () => sortExercise({ id: 'plan', zones: [{ id: 'p1', label: 'Paragraph 1', sub: 'Why I attended' }, { id: 'p2', label: 'Paragraph 2', sub: 'Problems I experienced' }, { id: 'p3', label: 'Paragraph 3', sub: 'Suggested improvements' }],
+  items: [['I wanted to improve my presentation skills', 'p1'], ['My manager recommended the course', 'p1'], ['The trainer arrived 40 minutes late', 'p2'], ['The handouts were out of date', 'p2'], ['The room was too cold to concentrate', 'p2'], ['Include more practical activities', 'p3'], ['Limit groups to 12 participants', 'p3'], ['Send materials before the course', 'p3']].map((x, i) => ({ id: 'pl' + i, text: x[0], z: x[1] })) });
+
+// ---------------- Reading
+function renderReading() {
+  const R = A['s01-reading'], lk = locked('reading');
+  const sents = t => t.text.split(/(?<=[.!?])\s+(?=[A-Z])/);
+  const myEv = Object.entries(S.ev), pick = S.done.pick;
+  const textHTML = t => sents(t).map((s, i) => {
+    const mine = myEv.some(([q, v]) => v && v[0] === t.label && v[1] === i);
+    const key = Object.entries(K.keys).some(([q, k]) => q[0] === 'R' && k.ev && k.ev[0] === t.label && k.ev[1] === i && isReleased('reading', q) && (S.releasedAll.reading || !isLive() || (S.released.reading || []).includes(q)));
+    return `<span class="sent ${mine ? 'mine' : ''} ${key ? 'key' : ''}" data-s="${t.label}:${i}">${esc(s)}</span>`
+  }).join(' ');
+  const answered = SECTION_Q.reading.filter(q => S.ans[q]).length;
+  return `${eb(4)}<div class="row" style="justify-content:space-between"><h1 style="margin:0">${esc(R.title)}</h1>${statusTag('reading')}</div>
+  <p class="lead">${esc(R.instructions)} Then click <b>Evidence</b> and select the sentence that proves your answer.</p>
+  ${hintsFor('R')}
+  <div class="grid g2" style="align-items:start">
+    <div class="texts ${pick ? 'picking' : ''}">${R.texts.map(t => `<div class="card" style="margin-bottom:14px"><div class="tag">Text ${t.label}</div><h3 style="margin-top:8px">${esc(t.title)}</h3><p style="margin:0;line-height:1.8">${textHTML(t)}</p></div>`).join('')}
+      ${pick ? `<div class="warnb small">Click the sentence that proves your answer to <b>${pick}</b> — or <a href="#" id="nopick">choose “not in the text”</a>.</div>` : ''}</div>
+    <div class="card">${R.texts.map(t => `<div class="tag lock" style="margin:6px 0">Text ${t.label}</div>` + R.questions.filter(q => q.passageId === t.id).map(q => {
+      const rel = isReleased('reading', q.id), ok = rel ? correct(q.id) : null, ev = S.ev[q.id];
+      return `<div class="q ${S.ans[q.id] ? 'answered' : ''} ${rel ? (ok ? 'r-ok' : 'r-bad') : ''}"><span class="n">${q.id.slice(1)}</span><div class="qb">${esc(q.prompt)}
+        <div class="opts">${q.choices.map(c => `<button class="opt ${S.ans[q.id] === c ? 'on' : ''}" data-r="${q.id}" data-v="${c}" ${lk ? 'disabled' : ''}>${c}</button>`).join('')}
+        <button class="evbtn ${pick === q.id ? 'on' : ''}" data-ev="${q.id}" ${lk ? 'disabled' : ''}>${ic('search', 13)} ${ev === undefined ? 'Evidence' : ev ? 'Text ' + ev[0] + ', sentence ' + (ev[1] + 1) : 'Not in text'}</button></div>
+        ${rel ? feedbackHTML(q.id) : ''}</div></div>` }).join('')).join('')}
+      ${submitBar('reading', answered, 8)}</div></div>`;
+}
+function bindReading(r) {
+  r.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { setAns(b.dataset.r, b.dataset.v, 'saved'); render() });
+  r.querySelectorAll('[data-ev]').forEach(b => b.onclick = () => { S.done.pick = S.done.pick === b.dataset.ev ? null : b.dataset.ev; save(); render() });
+  r.querySelectorAll('.picking .sent').forEach(s => s.onclick = () => { const [l, i] = s.dataset.s.split(':'); const q = S.done.pick; S.ev[q] = [l, +i]; S.done.pick = null; save(); send('ans', { qid: q + '@ev', value: `Text ${l}, sentence ${+i + 1}: ${s.textContent}`, state: 'saved' }); render() });
+  const np = r.querySelector('#nopick'); if (np) np.onclick = e => { e.preventDefault(); const q = S.done.pick; S.ev[q] = null; S.done.pick = null; save(); send('ans', { qid: q + '@ev', value: 'Not in the text', state: 'saved' }); render() };
+  bindSubmit(r, 'reading');
+}
+function statusTag(sec) {
+  if (!S.submitted[sec]) return `<span class="tag">${isLive() ? 'Live · Mrs Sarra can see your answers' : 'Practice'}</span>`;
+  if (isLive() && !S.releasedAll[sec]) return '<span class="tag lock">Submitted · waiting for correction</span>';
+  return '<span class="tag live">Corrected</span>';
+}
+function submitBar(sec, answered, total) {
+  if (!S.submitted[sec]) return `<div class="row" style="justify-content:space-between;margin-top:16px"><span class="small muted">${answered} of ${total} answered</span><button class="btn pri" data-submit="${sec}" ${paused ? 'disabled' : ''}>${isLive() ? 'Submit to Mrs Sarra' : 'Check my answers'}</button></div>`;
+  const n = SECTION_Q[sec].filter(correct).length;
+  if (isLive() && !S.releasedAll[sec]) return `<div class="waiting" style="margin-top:16px"><div class="spin"></div><div><b>Submitted!</b><div class="small muted">Mrs Sarra will release the correction and talk you through the evidence.</div></div></div>`;
+  return `<div class="card" style="margin-top:16px;background:var(--teal0);border-color:var(--teal1)"><div class="row" style="justify-content:space-between"><div><b style="font-size:1.4rem;font-family:var(--serif)">${n} / ${total}</b><div class="tiny muted">Practice score — not an IELTS band</div></div>${!isLive() ? `<button class="btn" data-retry="${sec}">Try again</button>` : ''}</div></div>`;
+}
+function bindSubmit(r, sec) {
+  const b = r.querySelector(`[data-submit="${sec}"]`); if (b) b.onclick = () => { const left = SECTION_Q[sec].filter(q => !S.ans[q]).length; if (left && !confirm(`${left} question(s) unanswered. Submit anyway?`)) return; if (sec === 'listening') document.querySelectorAll('.gap').forEach(g => setAns(g.dataset.l, g.value, 'saved')); submit(sec) };
+  const t = r.querySelector(`[data-retry="${sec}"]`); if (t) t.onclick = () => retry(sec);
+}
+function hintsFor(prefix) { const h = S.hints.filter(x => !x.qid || x.qid[0] === prefix).slice(0, 2); return h.map(x => `<div class="hint">${ic('bulb', 16)} <b>Mrs Sarra${x.qid ? ' · ' + esc(x.qid) : ''}:</b> ${esc(x.text)}</div>`).join('') }
+
+// ---------------- Listening
+function playsLeft() { return isLive() ? Math.max(0, 1 + S.extraPlays - S.plays) : (S.practice.listening ? 99 : Math.max(0, 1 - S.plays)) }
+function renderListening() {
+  const L = A['s01-listening'], lk = locked('listening');
+  const answered = SECTION_Q.listening.filter(q => S.ans[q]).length;
+  const teacherReads = isLive() && S.audioMode === 'teacher_reads';
+  const allRel = isLive() ? S.releasedAll.listening : S.practice.listening;
+  return `${eb(5)}<div class="row" style="justify-content:space-between"><h1 style="margin:0">${esc(L.title)}</h1>${statusTag('listening')}</div>
+  <p class="lead">${esc(L.instructions)}</p>${hintsFor('L')}
+  ${teacherReads ? `<div class="info row">${ic('headphones', 18)} <span>Mrs Sarra will read the conversation to you on <b>Teams</b>. Listen once and complete the form.</span></div>` : `
+  <div class="player"><button class="play" id="play" ${playsLeft() ? '' : 'disabled'} aria-label="Play">${ic('play', 22)}</button>
+    <div class="wave" id="wave">${Array.from({ length: 48 }, (_, i) => `<i style="height:${20 + Math.abs(Math.sin(i * 1.7) * 60 + Math.sin(i * .5) * 20)}%"></i>`).join('')}</div>
+    <div class="small"><b id="atime">0:00</b><div class="tiny" style="color:#9FB0CF">${playsLeft() >= 99 ? 'Practice replay unlocked' : playsLeft() + ' play' + (playsLeft() === 1 ? '' : 's') + ' left · test conditions'}</div></div>
+    <audio id="aud" preload="auto" src="IELTS_Session_01_Listening.mp3"></audio></div>
+  <div class="tiny muted" id="aerr" style="margin-top:6px"></div>`}
+  <div class="form" style="margin-top:16px"><div class="fh">Brookside Learning Centre — Enrolment form</div>
+  ${L.questions.map(q => { const rel = isReleased('listening', q.id), ok = rel ? correct(q.id) : null; const [b, a] = q.prompt.includes('___') ? q.prompt.split('___') : [q.prompt + ':', ''];
+    return `<div class="fr"><span class="n" style="width:34px;height:34px;border-radius:10px;background:${rel ? (ok ? 'var(--ok)' : 'var(--bad)') : 'var(--paper)'};color:${rel ? '#fff' : 'var(--n9)'};display:grid;place-items:center;font-weight:800;font-size:.8rem">${q.id.slice(1)}</span>
+      <div><span>${esc(b)}</span> <input class="gap ${rel ? (ok ? 'r-ok' : 'r-bad') : ''}" data-l="${q.id}" value="${esc(S.ans[q.id] || '')}" ${lk ? 'disabled' : ''} autocomplete="off" spellcheck="false"> <span>${esc(a)}</span>
+      <div class="tiny" data-w="${q.id}" style="color:var(--amb)"></div>${rel ? feedbackHTML(q.id) : ''}</div></div>` }).join('')}</div>
+  ${submitBar('listening', answered, 10)}
+  ${allRel ? `<div class="card transcript" style="margin-top:16px"><h3>Transcript — spot the distractors</h3><p class="small muted">Red = distractor (wrong information mentioned first). Green = answer.</p>${K.transcript.map(l => `<p><b>${esc(l.speaker)}:</b> ${markT(l.text)}</p>`).join('')}</div>` : ''}`;
+}
+function markT(t) {
+  let h = esc(t);
+  [['painting', 'dis'], ['tenth of January', 'dis'], ["six o'clock", 'dis'], ['ninety pounds', 'dis'], ['room forty', 'dis'], ['A tripod', 'dis'],
+   ['P. A. L. M. E. R.', 'ans'], ['digital photography', 'ans'], ['twelfth of January', 'ans'], ['six thirty', 'ans'], ['seventy two pounds', 'ans'], ['room fourteen', 'ans'], ['a camera', 'ans'], ['behind the library', 'ans'], ['G. R. E. E. N.', 'ans'], ['forty eight hours', 'ans']]
+    .forEach(([w, c]) => { h = h.replace(esc(w), `<span class="${c}">${esc(w)}</span>`) });
+  return h;
+}
+function limitWarn(v) {
+  const toks = norm(v).split(' ').filter(Boolean); let w = 0, n = 0;
+  toks.forEach(t => /^[£$]?\d+([:.,]\d+)?(st|nd|rd|th)?$/.test(t) ? n++ : w++);
+  return (w > 2 || n > 1) ? 'Check the word limit: no more than two words and/or a number.' : '';
+}
+function bindListening(r) {
+  r.querySelectorAll('[data-l]').forEach(g => {
+    const w = r.querySelector(`[data-w="${g.dataset.l}"]`);
+    const chk = () => { const m = limitWarn(g.value); w.textContent = m; g.classList.toggle('warn', !!m) }; chk();
+    g.oninput = () => { setAns(g.dataset.l, g.value, 'editing'); chk() };
+    g.onblur = () => setAns(g.dataset.l, g.value, 'saved');
+    g.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); setAns(g.dataset.l, g.value, 'saved'); const all = [...r.querySelectorAll('[data-l]')]; const nx = all[all.indexOf(g) + 1]; nx && nx.focus() } };
+  });
+  const au = r.querySelector('#aud'), pb = r.querySelector('#play');
+  if (au) {
+    const bars = [...r.querySelectorAll('.wave i')];
+    let useTTS = false, speaking = false;
+    const fail = () => { if (useTTS) return; useTTS = true;
+      if (!TTS.ok) { r.querySelector('#aerr').innerHTML = ic('alert', 14) + ' The recording could not be loaded. ' + (isLive() ? 'Mrs Sarra will read it to you on Teams.' : 'Ask Mrs Sarra for the audio.'); pb.disabled = true; return }
+      r.querySelector('#aerr').textContent = 'Practice recording: played with built-in British voices.' };
+    au.onerror = fail; if (au.error || au.networkState === 3) fail();
+    const ttsLines = () => K.transcript.map(l => [l.speaker === 'Receptionist' ? 'f' : 'm', l.text.replace(/\b([A-Z])\. (?=[A-Z]\.)/g, '$1, ')]);
+    au.ontimeupdate = () => { r.querySelector('#atime').textContent = mmss(au.currentTime); const p = au.currentTime / (au.duration || 1); bars.forEach((b, i) => b.classList.toggle('p', i / bars.length < p)) };
+    au.onended = () => { render() };
+    pb.onclick = () => {
+      if (paused) return;
+      if (useTTS) {
+        if (speaking) { if (playsLeft() >= 99) { TTS.stop(); speaking = false; pb.innerHTML = ic('play', 22) } return }
+        if (!playsLeft()) return;
+        S.plays++; save(); send('audio', { plays: S.plays }); speaking = true; pb.innerHTML = ic(playsLeft() >= 99 ? 'pause' : 'headphones', 22); if (playsLeft() < 99) pb.disabled = true;
+        TTS.say(ttsLines(), { onLine: (i, n) => { bars.forEach((b, k) => b.classList.toggle('p', k / bars.length < (i + 1) / n)); r.querySelector('#atime').textContent = `${i + 1} / ${n}` }, onEnd: () => { speaking = false; render() } });
+        return;
+      }
+      if (!au.paused) { if (playsLeft() >= 99) { au.pause(); pb.innerHTML = ic('play', 22) } return }
+      if (au.currentTime > 0 && !au.ended && playsLeft() >= 99) { au.play(); pb.innerHTML = ic('pause', 22); return }
+      if (!playsLeft()) return;
+      S.plays++; save(); send('audio', { plays: S.plays });
+      au.currentTime = 0; au.play().then(() => { pb.innerHTML = ic(playsLeft() >= 99 ? 'pause' : 'headphones', 22) }).catch(() => toast('Click play again — your browser blocked the sound'));
+      if (playsLeft() < 99) pb.disabled = true;
+    };
+  }
+  bindSubmit(r, 'listening');
+}
+
+// ---------------- Writing opening
+function renderOpening() {
+  const w = A['s01-writing'], t = S.ans.W1 || '', c = openingChecks(t), modelRel = isLive() ? S.releasedAll.writing : S.done.modelShown;
+  return `${eb(6)}<h1>Write your opening paragraph</h1><p class="lead">${esc(w.liveTask)}</p>${hintsFor('W')}
+  <div class="grid g2" style="align-items:start">
+    <div class="col">
+      ${['P1', 'P2', 'P3'].map((p, i) => `<div><label class="lab">Plan · paragraph ${i + 1}: ${['why I attended', 'problems', 'suggestions'][i]}</label><input class="input" data-q="W${p}" value="${esc(S.ans['W' + p] || '')}" placeholder="Key ideas…"></div>`).join('')}
+      <div><label class="lab">Opening paragraph</label><textarea class="editor" data-q="W1" placeholder="Dear Sir or Madam,&#10;&#10;I am writing…">${esc(t)}</textarea>
+      <div class="wc"><span><b id="wc">${words(t)}</b> words</span><span id="saved" class="tiny">${isLive() ? 'Shared live with Mrs Sarra' : 'Saved on this device'}</span></div></div>
+    </div>
+    <div class="col">
+      <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Self-check</h3><div class="ring" style="--p:${c.filter(x => x.ok).length / c.length * 100}"><span>${c.filter(x => x.ok).length}/${c.length}</span></div></div>
+        <div id="checks">${checksHTML(c)}</div></div>
+      ${S.notes.length ? `<div class="card"><h3>Comments from Mrs Sarra</h3>${S.notes.map(n => `<div class="hint" style="margin:8px 0 0">${esc(n.text)}</div>`).join('')}</div>` : ''}
+      <div class="card">${modelRel ? `<div class="tag live">Model opening</div><p style="font-family:var(--serif);font-size:1.08rem;line-height:1.7;margin:10px 0 0">${esc(K.model)}</p><p class="tiny muted">Compare: purpose stated early? formal? reason for attending?</p>`
+        : isLive() ? `<div class="waiting">${ic('lock', 22)}<div class="small">Mrs Sarra will show you a model opening after you have written yours.</div></div>`
+        : `<button class="btn" id="showModel" ${words(t) < 20 ? 'disabled' : ''}>${ic('eye', 16)} Compare with a model opening</button><div class="tiny muted" style="margin-top:6px">Write at least 20 words first.</div>`}</div>
+    </div></div>`;
+}
+function openingChecks(t) {
+  return [
+    { ok: /^\s*dear\s+(sir|madam|mr|mrs|ms|dr)/i.test(t), l: 'Formal greeting (Dear Sir or Madam,)' },
+    { ok: /(writing (to|regarding|about|in connection)|i am writing)/i.test(t), l: 'States the purpose early (I am writing to/regarding…)' },
+    { ok: /(course|training)/i.test(t), l: 'Mentions the training course' },
+    { ok: /(because|in order to|to improve|as i|since|enrolled|attended .* to)/i.test(t), l: 'Says why you attended' },
+    { ok: t.trim().length > 0 && !/\b\w+'(t|s|re|ve|ll|d|m)\b/i.test(t.replace(/[’]/g, "'")), l: 'No contractions (I am, not I\'m)' },
+    { ok: !/\b(hi|hey|cheers|lol|gonna|wanna)\b/i.test(t) && t.trim().length > 0, l: 'No informal words' }];
+}
+const checksHTML = c => c.map(x => `<div class="check ${x.ok ? 'ok' : ''}"><span class="b">${x.ok ? ic('check', 14) : ''}</span>${esc(x.l)}</div>`).join('');
+function bindOpening(r) {
+  r.querySelectorAll('[data-q]').forEach(el => {
+    el.oninput = () => { setAns(el.dataset.q, el.value, 'editing'); if (el.dataset.q === 'W1') { r.querySelector('#wc').textContent = words(el.value); const c = openingChecks(el.value); r.querySelector('#checks').innerHTML = checksHTML(c); const ring = r.querySelector('.ring'); ring.style.setProperty('--p', c.filter(x => x.ok).length / c.length * 100); ring.querySelector('span').textContent = c.filter(x => x.ok).length + '/' + c.length; const sm = r.querySelector('#showModel'); if (sm) sm.disabled = words(el.value) < 20 } };
+    el.onblur = () => { setAns(el.dataset.q, el.value, 'saved'); if (el.dataset.q === 'W1' && openingChecks(el.value).every(x => x.ok) && !S.done.openOK) { S.done.openOK = 1; save(); addXP(40, 'excellent opening'); award('letter') } };
+  });
+  const sm = r.querySelector('#showModel'); if (sm) sm.onclick = () => { S.done.modelShown = 1; save(); render() };
+}
+
+// ---------------- Speaking helpers
+let dialIv = null;
+function dial(r, secs, label, done) {
+  clearInterval(dialIv); const end = Date.now() + secs * 1000; r.querySelector('#phase').textContent = label;
+  const d = r.querySelector('#dial'), t = r.querySelector('#dialt');
+  dialIv = setInterval(() => { const left = Math.max(0, (end - Date.now()) / 1000); t.textContent = mmss(Math.ceil(left)); d.style.setProperty('--p', (1 - left / secs) * 100); d.classList.toggle('low', left < 10); if (!left) { clearInterval(dialIv); done() } }, 200);
+}
+let rec = null;
+function recorderHTML(id, big) { return `<span class="rec" id="rec-${id}"><button class="btn sm" data-rec="${id}">${ic('mic', 15)} Record myself</button><span data-recout="${id}"></span></span>` }
+function bindRecorder(r, id) {
+  const b = r.querySelector(`[data-rec="${id}"]`), out = r.querySelector(`[data-recout="${id}"]`); if (!b) return;
+  b.onclick = async () => {
+    if (rec && rec.state === 'recording') { rec.stop(); return }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); const chunks = [];
+      rec = new MediaRecorder(stream); rec.ondataavailable = e => chunks.push(e.data);
+      rec.onstop = () => { stream.getTracks().forEach(t => t.stop()); const url = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType })); out.innerHTML = `<audio controls src="${url}" style="height:34px;vertical-align:middle"></audio> <a class="tiny" download="session01-speaking-${id}.webm" href="${url}">Download</a>`; b.innerHTML = ic('mic', 15) + ' Record again'; if (!S.done['rec' + id]) { S.done['rec' + id] = 1; save(); addXP(15, 'recording') } };
+      rec.start(); b.innerHTML = '<span class="dot" style="width:10px;height:10px;border-radius:50%;background:#B3261E;display:inline-block"></span> Stop recording';
+    } catch (e) { toast('Microphone not available — allow access in your browser.') }
+  };
+}
+function hwTick(r) {
+  const el = r.querySelector('#hwt'); if (!S.done.hwEnd || !el) return; el.style.display = '';
+  const f = () => { if (!document.body.contains(el)) return; const left = Math.max(0, Math.round((S.done.hwEnd - Date.now()) / 1000)); el.textContent = mmss(left); el.classList.toggle('low', left < 60); if (left > 0) setTimeout(f, 500) }; f();
+}
+
+// =====================================================================
+// Navigation + rendering
+// =====================================================================
+function renderRail() {
+  $('#rail').innerHTML = `<div class="railhead"><h4 style="margin:0">Session 01 · 90 minutes</h4><button id="railClose" aria-label="Close menu">${ic('close', 20)}</button></div>` + CH.map(c => {
+    const sl = SLIDES.map((s, i) => [s, i]).filter(([s]) => s.ch === c.n);
+    const cur = SLIDES[S.slide].ch === c.n, done = sl.every(([s]) => S.seen[s.id]);
+    return `<div class="ch ${cur ? 'on' : ''} ${done ? 'done' : ''}" data-go="${sl[0][1]}"><span class="num">${done && !cur ? ic('check', 15) : c.n}</span><div><b>${esc(c.t)}</b><span>${c.m ? c.m + ' min' : 'Start here'}</span><div class="dots">${sl.map(([s]) => `<i class="${S.seen[s.id] ? 'v' : ''}"></i>`).join('')}</div></div></div>`
+  }).join('') + `<h4 style="margin-top:20px">Badges</h4><div class="badges-mini">${Object.entries(BADGES).map(([k, b]) => `<span class="bm ${S.badges.includes(k) ? 'got' : ''}" title="${b[1]}">${ic(b[0], 17)}</span>`).join('')}</div>`;
+  $('#rail').querySelectorAll('[data-go]').forEach(e => e.onclick = () => { if (!S.name || !S.mode) return toast('Start on the welcome page'); go(+e.dataset.go); menu(false) });
+  $('#railClose').onclick = () => menu(false);
+}
+function render() {
+  const s = SLIDES[S.slide]; const el = $('#slide');
+  const scroll = $('#stage').scrollTop;
+  el.innerHTML = `<div class="slide" data-k="${s.id}">${s.render()}</div>`;
+  if (render.last === s.id) { el.firstChild.style.animation = 'none'; $('#stage').scrollTop = scroll }
+  render.last = s.id;
+  s.bind && s.bind(el.firstChild);
+  $('#prev').disabled = S.slide === 0; $('#next').textContent = S.slide === SLIDES.length - 1 ? 'Finish ✓' : 'Next →';
+  $('#prog').style.width = (S.slide / (SLIDES.length - 1) * 100) + '%'; $('#count').textContent = `${S.slide + 1} / ${SLIDES.length}`;
+  renderRail(); renderConn();
+}
+function go(i, fromTeacher) {
+  const cur = SLIDES[S.slide];
+  if (!fromTeacher && i > S.slide && cur.canNext) { const ok = cur.canNext(); if (ok !== true) return toast(ok) }
+  cur.leave && cur.leave();
+  S.slide = Math.max(0, Math.min(SLIDES.length - 1, i)); S.seen[SLIDES[S.slide].id] = 1; save();
+  if (!S.done['seen-' + S.slide]) { S.done['seen-' + S.slide] = 1; if (S.slide > 0) S.xp += 2; save(); renderXP() }
+  $('#stage').scrollTop = 0; render(); send('slide', { slide: SLIDES[S.slide].id });
+}
+$('#prev').onclick = () => go(S.slide - 1);
+$('#next').onclick = () => S.slide === SLIDES.length - 1 ? (finishedSession() ? award('finish') : toast('Complete the Reading and Listening tasks to finish the session.')) : go(S.slide + 1);
+function finishedSession() { return !!(S.submitted.reading && S.submitted.listening && words(S.ans.W1) >= 20) }
+function menu(open) { $('#rail').classList.toggle('open', open); $('#scrim').classList.toggle('open', open) }
+$('#menuBtn').onclick = () => menu(!$('#rail').classList.contains('open'));
+$('#scrim').onclick = () => menu(false);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') menu(false) });
+document.addEventListener('keydown', e => { if (e.target.matches('input,textarea')) return; if (e.key === 'ArrowRight') $('#next').click(); if (e.key === 'ArrowLeft') $('#prev').click() });
+S.seen[SLIDES[S.slide].id] = 1; renderXP(); render();
+if (isLive() && S.name && S.room) connect();
+</script>
+</body>
+</html>
